@@ -1,0 +1,86 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { nav, site } from "@/content/site";
+
+export function SiteHeader() {
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("menu-open", open);
+
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.documentElement.classList.remove("menu-open");
+    };
+  }, [open]);
+
+  return (
+    <>
+      <header className="site-header">
+        <div className="shell site-header__inner">
+          <a className="brand" href="#top" aria-label={`${site.name} — home`}>
+            {site.name}
+          </a>
+          <span className="mono header-role">{site.role}</span>
+          <nav className="header-nav mono" aria-label="Primary">
+            {nav.map((item) => (
+              <a key={item.href} className="nav-link" href={item.href}>
+                <span className="nav-link__num">{item.index}</span>
+                <span>{item.label}</span>
+              </a>
+            ))}
+          </nav>
+          <button
+            type="button"
+            className="menu-toggle mono"
+            aria-expanded={open}
+            aria-controls="site-menu"
+            onClick={() => setOpen(true)}
+          >
+            Menu
+            <span aria-hidden="true">≡</span>
+          </button>
+        </div>
+      </header>
+
+      {open ? (
+        <div className="menu" id="site-menu" role="dialog" aria-modal="true" aria-label="Menu">
+          <div className="menu__bar">
+            <span className="brand menu__brand">{site.name}</span>
+            <button type="button" className="mono" onClick={() => setOpen(false)}>
+              Close ✕
+            </button>
+          </div>
+
+          <nav className="menu__links" aria-label="Menu">
+            {nav.map((item) => (
+              <a
+                key={item.href}
+                className="menu__link"
+                href={item.href}
+                onClick={() => setOpen(false)}
+              >
+                <span className="mono">{item.index}</span>
+                <span className="menu__label">{item.label}</span>
+              </a>
+            ))}
+          </nav>
+
+          <div className="menu__foot mono mono--sm">
+            <span>{site.email}</span>
+            <a href={site.whatsapp} target="_blank" rel="noreferrer">
+              {site.phone}
+            </a>
+            <span>{site.location}</span>
+          </div>
+        </div>
+      ) : null}
+    </>
+  );
+}
