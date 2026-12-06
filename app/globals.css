@@ -782,6 +782,146 @@ button {
   gap: 12px;
 }
 
+.contact__form {
+  grid-column: 7 / 13;
+}
+
+/* ------------------------------------------------------------------ *
+ * Enquiry form
+ * ------------------------------------------------------------------ */
+
+.enquiry {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(22px, 2.6vw, 30px);
+}
+
+.enquiry__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.enquiry__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 2.4vw, 30px) var(--gutter);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.field--full {
+  grid-column: 1 / -1;
+}
+
+.field__label {
+  color: var(--muted);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 8px 0 12px;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+  transition: border-color 0.3s ease;
+}
+
+.field textarea {
+  min-height: 132px;
+  resize: vertical;
+}
+
+.field select {
+  cursor: pointer;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: rgba(25, 27, 26, 0.38);
+}
+
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+  border-bottom-color: var(--ink);
+  outline: 1px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.field--trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.enquiry__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+}
+
+.enquiry__note {
+  max-width: 32ch;
+}
+
+.enquiry__note a {
+  border-bottom: 1px solid currentColor;
+}
+
+.enquiry__status {
+  max-width: 46ch;
+  color: #8a3b2e;
+}
+
+.btn[disabled] {
+  cursor: progress;
+  opacity: 0.55;
+}
+
+.enquiry--done {
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.enquiry__done-title {
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.enquiry__done-copy {
+  max-width: 42ch;
+}
+
+.enquiry__reset {
+  background: none;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  color: inherit;
+  cursor: pointer;
+}
+
 /* ------------------------------------------------------------------ *
  * Footer
  * ------------------------------------------------------------------ */
@@ -981,6 +1121,11 @@ button {
   .footer__wordmark {
     font-size: clamp(1.9rem, 11.5vw, 5.5rem);
   }
+
+  .contact__form {
+    grid-column: 1 / 13;
+    margin-top: clamp(30px, 6vw, 44px);
+  }
 }
 
 @media (max-width: 560px) {
@@ -1021,6 +1166,10 @@ button {
   .footer__col--studio {
     grid-column: 1 / 13;
     margin-top: 8px;
+  }
+
+  .enquiry__grid {
+    grid-template-columns: 1fr;
   }
 }
 

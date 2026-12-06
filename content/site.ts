@@ -271,6 +271,39 @@ export const contact = {
   ],
 };
 
+export const enquiry = {
+  title: "Project brief",
+  meta: "06.1",
+  submit: "Send the brief",
+  sending: "Sending",
+  note: "Prefer email?",
+  briefPlaceholder:
+    "What are you building, who is it for, and what has to ship first? Links to anything that already exists help.",
+  fields: {
+    name: "Your name",
+    email: "Email",
+    business: "Business or brand",
+    service: "What you need",
+    brief: "The brief",
+  },
+  services: [
+    "Brand or business website",
+    "Shopify or e-commerce store",
+    "SaaS product",
+    "Custom web app",
+    "Mobile app",
+    "SEO & performance",
+    "Something else",
+  ],
+  successLabel: "ENQUIRY RECEIVED",
+  successTitle: "TALK SOON.",
+  successCopy:
+    "Your brief is in my inbox. I read every one myself and reply within two working days, usually sooner.",
+  again: "Send another",
+  error:
+    "That did not go through. Email hello@codebyjerry.online or message me on WhatsApp and I will pick it up there.",
+};
+
 export const footer = {
   index: nav,
   studio: { title: "Studio", lines: ["Brand sites, stores and", "product builds, end to end."] },

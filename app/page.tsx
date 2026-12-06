@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { EnquiryForm } from "@/components/enquiry-form";
 import { ProjectCard } from "@/components/project";
 import { SectionHead } from "@/components/section-head";
 import { SiteHeader } from "@/components/site-header";
@@ -194,6 +195,10 @@ export default function Home() {
                 <p className="mono mono--sm muted">
                   {site.email} · {site.phone} · {site.location}
                 </p>
+              </div>
+
+              <div className="contact__form">
+                <EnquiryForm />
               </div>
             </div>
           </div>
