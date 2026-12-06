@@ -4,6 +4,7 @@ import { ProjectCard } from "@/components/project";
 import { SectionHead } from "@/components/section-head";
 import { SiteHeader } from "@/components/site-header";
 import { SpecList } from "@/components/spec-list";
+import { WorkArchive } from "@/components/work-archive";
 import {
   approach,
   contact,
@@ -89,6 +90,8 @@ export default function Home() {
           {works.projects.map((project) => (
             <ProjectCard key={project.index} project={project} />
           ))}
+
+          <WorkArchive archive={works.archive} />
         </section>
 
         {/* 04 — Stack */}

@@ -53,8 +53,13 @@ export function ProjectCard({ project }: { project: Project }) {
             <div className="project__copy">
               <p className="project__summary">{project.summary}</p>
               <div className="project__actions">
-                <a className="btn btn--solid" href={project.href}>
-                  View case study <span aria-hidden="true">→</span>
+                <a
+                  className="btn btn--solid"
+                  href={project.href}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Visit live site <span aria-hidden="true">→</span>
                 </a>
               </div>
             </div>

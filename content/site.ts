@@ -77,110 +77,247 @@ export type Project = {
   href: string;
 };
 
+export type ArchiveWork = {
+  number: string;
+  title: string;
+  category: string;
+  year: string;
+  href?: string;
+  image: { src: string; alt: string; fit?: "cover" | "contain" };
+};
+
 export const works = {
   number: "03",
   title: "Selected works",
-  meta: "01 — 04",
+  meta: "01 — 16",
   projects: [
     {
       number: "01",
-      index: "01 / 04",
-      domain: "Food & Delivery",
-      title: "NIGHT KITCHEN.",
+      index: "01 / 16",
+      domain: "Fashion & Commerce",
+      title: "TILDE.",
       summary:
-        "A multi-restaurant delivery platform — storefront, cart and live order tracking on Next.js, with a Laravel API handling menus, kitchens and rider dispatch.",
+        "A womenswear storefront built around campaign imagery — collection browsing, size selection on the product page, wishlist and a cart that stays out of the way of the clothes.",
       facts: [
-        { label: "Stack", value: "Next.js, Node, Laravel" },
-        { label: "Scope", value: "Full-stack build" },
-        { label: "Surface", value: "Web app, rider app" },
+        { label: "Category", value: "Women's Fashion" },
+        { label: "Type", value: "D2C storefront" },
+        { label: "Surface", value: "Web & mobile" },
         { label: "Year", value: "2025" },
       ],
       theme: "light",
       layout: "wide",
       image: {
-        src: "/images/work-food.jpg",
-        alt: "Placeholder: a restaurant kitchen pass at night",
-        caption: "FIG. 02 — KITCHEN PASS, PLACEHOLDER IMAGE",
+        src: "/images/works/tilde.webp",
+        alt: "Tilde womenswear storefront homepage with a full-width campaign image and product navigation",
+        caption: "FIG. 02 — TILDE, STOREFRONT HOMEPAGE",
       },
-      secondary: {
-        src: "/images/interior.jpg",
-        alt: "Placeholder: a minimal interior in daylight",
-        caption: "FIG. 03 — INTERIOR, PLACEHOLDER IMAGE",
-      },
-      href: "#contact",
+      href: "https://tildeonline.com/",
     },
     {
       number: "02",
-      index: "02 / 04",
-      domain: "Fashion & Commerce",
-      title: "ATELIER MENSWEAR.",
+      index: "02 / 16",
+      domain: "Food & Grocery",
+      title: "JIPPYMART.",
       summary:
-        "A headless Shopify storefront for a menswear label: collection pages, size guidance and a checkout that keeps the brand intact from campaign to cart.",
+        "An everyday-essentials online mart: delivery area check, category-led browsing, live offers and a cart built for the weekly repeat order.",
       facts: [
-        { label: "Stack", value: "Next.js, Shopify Storefront API" },
-        { label: "Scope", value: "Storefront, design system" },
-        { label: "Surface", value: "D2C e-commerce" },
+        { label: "Category", value: "Food & Grocery" },
+        { label: "Type", value: "Online mart" },
+        { label: "Surface", value: "Web storefront" },
         { label: "Year", value: "2025" },
       ],
       theme: "dark",
-      layout: "portrait",
+      layout: "wide",
       image: {
-        src: "/images/work-fashion.jpg",
-        alt: "Placeholder: a tailored blazer against a plaster wall",
-        caption: "FIG. 04 — TAILORING, PLACEHOLDER IMAGE",
+        src: "/images/works/jippymart.webp",
+        alt: "JippyMart online mart homepage with a search bar, category tiles and daily offers",
+        caption: "FIG. 03 — JIPPYMART, MART HOMEPAGE",
       },
-      href: "#contact",
+      href: "https://jippymart.in/mart/",
     },
     {
       number: "03",
-      index: "03 / 04",
-      domain: "Saree & Craft",
-      title: "SIX YARDS.",
+      index: "03 / 16",
+      domain: "Construction",
+      title: "ATHA CONSTRUCTIONS.",
       summary:
-        "A Shopify theme and WordPress editorial for a handloom saree house — weave-level product storytelling, wishlists and a journal that carries the SEO.",
+        "A construction company's site with build packages, completed projects and a cost calculator that turns a plot size into an estimate before the first call.",
       facts: [
-        { label: "Stack", value: "Shopify Liquid, WordPress" },
-        { label: "Scope", value: "Theme, CMS, SEO" },
-        { label: "Surface", value: "Storefront, blog" },
-        { label: "Year", value: "2024" },
+        { label: "Category", value: "Construction" },
+        { label: "Type", value: "Brand site & estimator" },
+        { label: "Surface", value: "Web" },
+        { label: "Year", value: "2026" },
       ],
       theme: "stone",
       layout: "wide",
       image: {
-        src: "/images/work-saree.jpg",
-        alt: "Placeholder: draped silk saree with a fine gold border",
-        caption: "FIG. 05 — WEAVE DETAIL, PLACEHOLDER IMAGE",
+        src: "/images/works/atha-constructions.webp",
+        alt: "Atha Constructions homepage with build packages, project photography and a cost calculator",
+        caption: "FIG. 04 — ATHA CONSTRUCTIONS, HOMEPAGE",
       },
-      href: "#contact",
+      href: "https://athaconstruction.in/",
     },
     {
       number: "04",
-      index: "04 / 04",
-      domain: "Construction & Interiors",
-      title: "BUILT FORM.",
+      index: "04 / 16",
+      domain: "Property Services",
+      title: "AREA24ONE.",
       summary:
-        "A Laravel admin and Next.js marketing site for a construction and interior studio: project galleries, enquiry pipelines and quotes that stay in one place.",
+        "A multi-service property platform that routes one enquiry to construction, interiors or real estate — service selection, consultation intake and lead hand-off.",
       facts: [
-        { label: "Stack", value: "Laravel, Next.js, MySQL" },
-        { label: "Scope", value: "CMS, dashboard" },
-        { label: "Surface", value: "Marketing, admin" },
-        { label: "Year", value: "2024" },
+        { label: "Category", value: "Property services" },
+        { label: "Type", value: "Multi-service platform" },
+        { label: "Surface", value: "Web platform" },
+        { label: "Year", value: "2025" },
       ],
       theme: "light",
       layout: "wide",
       image: {
-        src: "/images/work-build.jpg",
-        alt: "Placeholder: board-formed concrete under construction",
-        caption: "FIG. 06 — STRUCTURE, PLACEHOLDER IMAGE",
+        src: "/images/works/area24one.webp",
+        alt: "Area24One platform homepage listing construction, interiors and real estate services",
+        caption: "FIG. 05 — AREA24ONE, SERVICE PLATFORM",
       },
-      secondary: {
-        src: "/images/interior.jpg",
-        alt: "Placeholder: a minimal interior in daylight",
-        caption: "FIG. 07 — INTERIOR, PLACEHOLDER IMAGE",
-      },
-      href: "#contact",
+      href: "https://area24one.com/",
     },
   ] satisfies Project[],
+  archive: {
+    title: "Work archive",
+    meta: "05 — 16",
+    note: "More live builds — brand storefronts, commerce and internal systems.",
+    items: [
+      {
+        number: "05",
+        title: "MIKAZO WATCHES",
+        category: "Watch Brand",
+        year: "2025",
+        href: "https://mikazo.in/",
+        image: {
+          src: "/images/works/mikazo.webp",
+          alt: "Mikazo Watches storefront homepage",
+        },
+      },
+      {
+        number: "06",
+        title: "ONLYBAMBUU",
+        category: "Knitwear Brand",
+        year: "2025",
+        href: "https://onlybambuu.in/",
+        image: {
+          src: "/images/works/onlybambuu.webp",
+          alt: "onlybambuu knitwear storefront with a campaign hero of kids' socks",
+        },
+      },
+      {
+        number: "07",
+        title: "FITOBEE",
+        category: "Men's Fashion",
+        year: "2025",
+        href: "https://fitobee.com/",
+        image: {
+          src: "/images/works/fitobee.webp",
+          alt: "Fitobee menswear storefront homepage",
+        },
+      },
+      {
+        number: "08",
+        title: "SRISHANMUGASILKS",
+        category: "Saree Brand",
+        year: "2025",
+        href: "https://srishanmugasilks.com/",
+        image: {
+          src: "/images/works/srishanmugasilks.webp",
+          alt: "Sri Shanmuga Silks Diwali sale storefront",
+        },
+      },
+      {
+        number: "09",
+        title: "LOTUS INTERNATIONAL",
+        category: "Apparel Website",
+        year: "2025",
+        href: "https://lotusinternationaltextiles.com/",
+        image: {
+          src: "/images/works/lotus-international.webp",
+          alt: "Lotus International apparel website homepage",
+        },
+      },
+      {
+        number: "10",
+        title: "WEBLANKS",
+        category: "Men's Fashion Brand",
+        year: "2025",
+        href: "https://weblanks.com/",
+        image: {
+          src: "/images/works/weblanks.webp",
+          alt: "Weblanks streetwear storefront homepage",
+        },
+      },
+      {
+        number: "11",
+        title: "WEPIX SOURCING",
+        category: "Apparel Website",
+        year: "2025",
+        href: "https://wepixsourcing.com/",
+        image: {
+          src: "/images/works/wepix-sourcing.webp",
+          alt: "Wepix Sourcing apparel sourcing website homepage",
+        },
+      },
+      {
+        number: "12",
+        title: "KRISHNA HOSIERYS",
+        category: "Knitwear Website",
+        year: "2025",
+        href: "https://www.krishnahosierys.com/",
+        image: {
+          src: "/images/works/krishna-hosierys.webp",
+          alt: "Krishna Hosierys knitwear website homepage",
+        },
+      },
+      {
+        number: "13",
+        title: "BAYBEE",
+        category: "Commerce",
+        year: "2024",
+        href: "https://baybee.co.in/",
+        image: {
+          src: "/images/works/baybee.webp",
+          alt: "Baybee baby products online store homepage",
+        },
+      },
+      {
+        number: "14",
+        title: "AREA24REALTY",
+        category: "Real Estate",
+        year: "2025",
+        image: {
+          src: "/images/works/area24realty.webp",
+          alt: "Area24Realty luxury property advisory homepage",
+        },
+      },
+      {
+        number: "15",
+        title: "NESTHETIX DESIGNS",
+        category: "Interior Design",
+        year: "2025",
+        href: "https://nesthetixdesigns.com/",
+        image: {
+          src: "/images/works/nesthetix-designs.webp",
+          alt: "Nesthetix Designs interior design website homepage",
+        },
+      },
+      {
+        number: "16",
+        title: "AARAN BILLING",
+        category: "Operations",
+        year: "2024",
+        image: {
+          src: "/images/works/aaran-billing-logo.png",
+          alt: "Aaran Billing logo",
+          fit: "contain",
+        },
+      },
+    ] satisfies ArchiveWork[],
+  },
 };
 
 export const stack = {
