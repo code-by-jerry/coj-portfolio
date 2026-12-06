@@ -20,6 +20,53 @@
 
   --btn-bg: var(--ink);
   --btn-fg: var(--paper);
+
+  /* Semantic surfaces — these are what the theme swaps. */
+  --surface: var(--paper);
+  --surface-fg: var(--ink);
+  --band: var(--ink);
+  --band-fg: var(--paper);
+  --band-muted: #b4b2aa;
+  --band-rule: rgba(238, 236, 229, 0.24);
+  --band-rule-soft: rgba(238, 236, 229, 0.14);
+  --stone-surface: var(--stone);
+  --stone-fg: var(--ink);
+  --stone-muted: #3f413c;
+  --wordmark: rgba(238, 236, 229, 0.07);
+  --placeholder: rgba(25, 27, 26, 0.38);
+  --alert: #8a3b2e;
+
+  color-scheme: light;
+}
+
+/* Dark theme. Only the semantic tokens and the base pair change — every
+ * surface (page, dark bands, stone bands, menu, footer) reads from them. */
+:root[data-theme="dark"] {
+  --paper: #121413;
+  --ink: #eeece5;
+  --muted: #a9a8a0;
+  --stone: #1e211f;
+  --rule: rgba(238, 236, 229, 0.2);
+  --rule-soft: rgba(238, 236, 229, 0.1);
+
+  --surface: #121413;
+  --surface-fg: #eeece5;
+  --band: #0a0c0b;
+  --band-fg: #eeece5;
+  --band-muted: #a9a8a0;
+  --band-rule: rgba(238, 236, 229, 0.2);
+  --band-rule-soft: rgba(238, 236, 229, 0.1);
+  --stone-surface: #1e211f;
+  --stone-fg: #eeece5;
+  --stone-muted: #b4b2aa;
+  --wordmark: rgba(238, 236, 229, 0.06);
+  --placeholder: rgba(238, 236, 229, 0.32);
+  --alert: #e8a08c;
+
+  --btn-bg: #eeece5;
+  --btn-fg: #121413;
+
+  color-scheme: dark;
 }
 
 *,
@@ -31,6 +78,7 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  background: var(--surface);
 }
 
 html.menu-open {
@@ -39,8 +87,8 @@ html.menu-open {
 
 body {
   margin: 0;
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--surface);
+  color: var(--surface-fg);
   font-family: var(--font-body), system-ui, -apple-system, sans-serif;
   font-size: 1.0625rem;
   line-height: 1.62;
@@ -256,6 +304,58 @@ button {
   gap: clamp(16px, 2vw, 34px);
 }
 
+.header-tools {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: clamp(16px, 2vw, 34px);
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+  opacity: 1;
+}
+
+.theme-toggle__dot {
+  width: 8px;
+  height: 8px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: currentColor;
+  transition: background-color 0.3s ease;
+}
+
+:root[data-theme="dark"] .theme-toggle__dot {
+  background: transparent;
+}
+
+/* The label names the theme you would switch to. Driven by the html
+ * attribute so it is correct before hydration and without JavaScript. */
+.theme-toggle__target--light {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle__target--light {
+  display: inline;
+}
+
+:root[data-theme="dark"] .theme-toggle__target--dark {
+  display: none;
+}
+
 .nav-link {
   display: inline-flex;
   align-items: baseline;
@@ -290,12 +390,12 @@ button {
   display: flex;
   flex-direction: column;
   padding: clamp(18px, 2vw, 26px) var(--pad) 32px;
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--band);
+  color: var(--band-fg);
 }
 
 .menu .mono {
-  color: #b4b2aa;
+  color: var(--band-muted);
 }
 
 .menu__bar {
@@ -305,7 +405,7 @@ button {
 }
 
 .menu__brand {
-  color: var(--paper);
+  color: var(--band-fg);
 }
 
 .menu__links {
@@ -341,7 +441,7 @@ button {
   justify-content: space-between;
   gap: 16px;
   padding-top: 18px;
-  border-top: 1px solid rgba(238, 236, 229, 0.24);
+  border-top: 1px solid var(--band-rule);
 }
 
 /* ------------------------------------------------------------------ *
@@ -470,19 +570,19 @@ button {
 }
 
 .theme-dark {
-  --muted: #b4b2aa;
-  --rule: rgba(238, 236, 229, 0.24);
-  --rule-soft: rgba(238, 236, 229, 0.14);
-  --btn-bg: var(--paper);
-  --btn-fg: var(--ink);
-  background: var(--ink);
-  color: var(--paper);
+  --muted: var(--band-muted);
+  --rule: var(--band-rule);
+  --rule-soft: var(--band-rule-soft);
+  --btn-bg: var(--band-fg);
+  --btn-fg: var(--band);
+  background: var(--band);
+  color: var(--band-fg);
 }
 
 .theme-stone {
-  --muted: #3f413c;
-  background: var(--stone);
-  color: var(--ink);
+  --muted: var(--stone-muted);
+  background: var(--stone-surface);
+  color: var(--stone-fg);
 }
 
 .section__body {
@@ -558,18 +658,18 @@ button {
 }
 
 .project--dark {
-  --muted: #b4b2aa;
-  --rule: rgba(238, 236, 229, 0.24);
-  --btn-bg: var(--paper);
-  --btn-fg: var(--ink);
-  background: var(--ink);
-  color: var(--paper);
+  --muted: var(--band-muted);
+  --rule: var(--band-rule);
+  --btn-bg: var(--band-fg);
+  --btn-fg: var(--band);
+  background: var(--band);
+  color: var(--band-fg);
 }
 
 .project--stone {
-  --muted: #3f413c;
-  background: var(--stone);
-  color: var(--ink);
+  --muted: var(--stone-muted);
+  background: var(--stone-surface);
+  color: var(--stone-fg);
 }
 
 .project__inner {
@@ -852,7 +952,7 @@ button {
 
 .field input::placeholder,
 .field textarea::placeholder {
-  color: rgba(25, 27, 26, 0.38);
+  color: var(--placeholder);
 }
 
 .field input:focus-visible,
@@ -888,7 +988,7 @@ button {
 
 .enquiry__status {
   max-width: 46ch;
-  color: #8a3b2e;
+  color: var(--alert);
 }
 
 .btn[disabled] {
@@ -927,14 +1027,14 @@ button {
  * ------------------------------------------------------------------ */
 
 .site-footer {
-  --muted: #b4b2aa;
-  --rule: rgba(238, 236, 229, 0.24);
-  --btn-bg: var(--paper);
-  --btn-fg: var(--ink);
+  --muted: var(--band-muted);
+  --rule: var(--band-rule);
+  --btn-bg: var(--band-fg);
+  --btn-fg: var(--band);
   overflow: hidden;
   padding-top: clamp(56px, 7vw, 96px);
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--band);
+  color: var(--band-fg);
 }
 
 .footer__top {
@@ -993,7 +1093,7 @@ button {
 
 .footer__wordmark {
   margin-top: clamp(8px, 2vw, 24px);
-  color: rgba(238, 236, 229, 0.07);
+  color: var(--wordmark);
   font-family: var(--font-display), sans-serif;
   font-size: clamp(1.9rem, 11.5vw, 9.25rem);
   font-weight: 600;

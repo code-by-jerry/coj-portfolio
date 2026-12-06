@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { nav, site } from "@/content/site";
 
 export function SiteHeader() {
@@ -28,24 +29,30 @@ export function SiteHeader() {
             {site.name}
           </a>
           <span className="mono header-role">{site.role}</span>
-          <nav className="header-nav mono" aria-label="Primary">
-            {nav.map((item) => (
-              <a key={item.href} className="nav-link" href={item.href}>
-                <span className="nav-link__num">{item.index}</span>
-                <span>{item.label}</span>
-              </a>
-            ))}
-          </nav>
-          <button
-            type="button"
-            className="menu-toggle mono"
-            aria-expanded={open}
-            aria-controls="site-menu"
-            onClick={() => setOpen(true)}
-          >
-            Menu
-            <span aria-hidden="true">≡</span>
-          </button>
+
+          <div className="header-tools">
+            <nav className="header-nav mono" aria-label="Primary">
+              {nav.map((item) => (
+                <a key={item.href} className="nav-link" href={item.href}>
+                  <span className="nav-link__num">{item.index}</span>
+                  <span>{item.label}</span>
+                </a>
+              ))}
+            </nav>
+
+            <ThemeToggle />
+
+            <button
+              type="button"
+              className="menu-toggle mono"
+              aria-expanded={open}
+              aria-controls="site-menu"
+              onClick={() => setOpen(true)}
+            >
+              Menu
+              <span aria-hidden="true">≡</span>
+            </button>
+          </div>
         </div>
       </header>
 
