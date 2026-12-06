@@ -1,9 +1,12 @@
 import Image from "next/image";
+import { BrandProof } from "@/components/brand-proof";
 import { EnquiryForm } from "@/components/enquiry-form";
+import { PillarsSection } from "@/components/pillars-section";
 import { ProjectCard } from "@/components/project";
 import { SectionHead } from "@/components/section-head";
 import { SiteHeader } from "@/components/site-header";
 import { SpecList } from "@/components/spec-list";
+import SystemDiagram from "@/components/SystemDiagram";
 import { WorkArchive } from "@/components/work-archive";
 import {
   approach,
@@ -22,7 +25,7 @@ export default function Home() {
     <>
       <SiteHeader />
 
-      <main>
+      <main id="main-content" tabIndex={-1}>
         {/* 01 — Hero */}
         <section className="hero" id="top">
           <div className="shell">
@@ -40,7 +43,7 @@ export default function Home() {
                     alt={hero.image.alt}
                     fill
                     priority
-                    sizes="(max-width: 820px) 100vw, 58vw"
+                    sizes="(max-width: 820px) 100vw, 42vw"
                   />
                 </div>
                 <figcaption className="mono mono--sm hero__caption">
@@ -87,6 +90,8 @@ export default function Home() {
             <SectionHead number={works.number} title={works.title} meta={works.meta} />
           </div>
 
+          <BrandProof note={works.brandsNote} brands={works.brands} />
+
           {works.projects.map((project) => (
             <ProjectCard key={project.index} project={project} />
           ))}
@@ -111,19 +116,9 @@ export default function Home() {
 
             <SpecList items={stack.items} />
 
-            <figure className="stack__figure">
-              <div className="plate stack__plate">
-                <Image
-                  src={stack.image.src}
-                  alt={stack.image.alt}
-                  fill
-                  sizes="(max-width: 820px) 100vw, 86vw"
-                />
-              </div>
-              <figcaption className="mono mono--sm stack__caption">
-                {stack.image.caption}
-              </figcaption>
-            </figure>
+            <div className="stack__figure">
+              <SystemDiagram />
+            </div>
           </div>
         </section>
 
@@ -136,7 +131,9 @@ export default function Home() {
               meta={approach.meta}
             />
 
-            <h2 className="headline headline--mixed">{approach.headline}</h2>
+            <h2 id="approach-headline" className="headline headline--mixed">
+              {approach.headline}
+            </h2>
 
             <div className="section__body">
               <div className="section__copy">
@@ -146,7 +143,7 @@ export default function Home() {
               </div>
             </div>
 
-            <SpecList items={approach.items} />
+            <PillarsSection labelledBy="approach-headline" />
 
             <div className="quote">
               <p>{approach.quote}</p>

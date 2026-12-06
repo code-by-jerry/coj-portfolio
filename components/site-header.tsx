@@ -1,25 +1,64 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { nav, site } from "@/content/site";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  const closeMenu = useCallback((restoreFocus: boolean) => {
+    setOpen(false);
+    if (restoreFocus) {
+      requestAnimationFrame(() => {
+        menuButtonRef.current?.focus();
+      });
+    }
+  }, []);
 
   useEffect(() => {
     document.documentElement.classList.toggle("menu-open", open);
+    if (!open) return;
 
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+    closeButtonRef.current?.focus();
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeMenu(true);
+        return;
+      }
+
+      if (event.key === "Tab" && menuRef.current) {
+        const focusables = Array.from(
+          menuRef.current.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+          ),
+        );
+        if (focusables.length === 0) return;
+
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
     };
 
-    window.addEventListener("keydown", onKey);
+    window.addEventListener("keydown", onKeyDown);
     return () => {
-      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("keydown", onKeyDown);
       document.documentElement.classList.remove("menu-open");
     };
-  }, [open]);
+  }, [open, closeMenu]);
 
   return (
     <>
@@ -43,6 +82,7 @@ export function SiteHeader() {
             <ThemeToggle />
 
             <button
+              ref={menuButtonRef}
               type="button"
               className="menu-toggle mono"
               aria-expanded={open}
@@ -57,10 +97,22 @@ export function SiteHeader() {
       </header>
 
       {open ? (
-        <div className="menu" id="site-menu" role="dialog" aria-modal="true" aria-label="Menu">
+        <div
+          ref={menuRef}
+          className="menu"
+          id="site-menu"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu"
+        >
           <div className="menu__bar">
             <span className="brand menu__brand">{site.name}</span>
-            <button type="button" className="mono" onClick={() => setOpen(false)}>
+            <button
+              ref={closeButtonRef}
+              type="button"
+              className="mono"
+              onClick={() => closeMenu(true)}
+            >
               Close ✕
             </button>
           </div>
@@ -71,7 +123,7 @@ export function SiteHeader() {
                 key={item.href}
                 className="menu__link"
                 href={item.href}
-                onClick={() => setOpen(false)}
+                onClick={() => closeMenu(false)}
               >
                 <span className="mono">{item.index}</span>
                 <span className="menu__label">{item.label}</span>

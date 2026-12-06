@@ -11,6 +11,8 @@ export function EnquiryForm() {
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (status === "sending") return;
+
     const form = event.currentTarget;
     const payload = Object.fromEntries(new FormData(form).entries());
 
@@ -61,7 +63,13 @@ export function EnquiryForm() {
   }
 
   return (
-    <form className="enquiry" onSubmit={handleSubmit} method="post" action="/api/enquiry">
+    <form
+      className="enquiry"
+      onSubmit={handleSubmit}
+      method="post"
+      action="/api/enquiry"
+      aria-busy={status === "sending"}
+    >
       <div className="enquiry__head mono mono--sm">
         <span className="muted">{enquiry.meta}</span>
         <span>{enquiry.title}</span>
@@ -70,7 +78,7 @@ export function EnquiryForm() {
       <div className="enquiry__grid">
         <label className="field">
           <span className="mono mono--sm field__label">{enquiry.fields.name}</span>
-          <input name="name" type="text" autoComplete="name" required maxLength={120} />
+          <input name="name" type="text" autoComplete="name" required minLength={2} maxLength={120} />
         </label>
 
         <label className="field">

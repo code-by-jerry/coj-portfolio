@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DM_Sans, IBM_Plex_Mono, Space_Grotesk } from "next/font/google";
+import { site } from "@/content/site";
 import "./globals.css";
 
 const display = Space_Grotesk({
@@ -22,16 +23,67 @@ const mono = IBM_Plex_Mono({
   display: "swap",
 });
 
+const siteUrl = site.domain ? `https://${site.domain}` : "https://codebyjerry.online";
+const defaultTitle = `${site.name} — ${site.role}`;
+const description =
+  "Code By Jerry designs and builds brand websites, Shopify and e-commerce stores, SaaS products, custom web apps and mobile apps — React, Next.js, Node, Laravel, Shopify and WordPress, with SEO built in.";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://codebyjerry.online"),
-  title: "Code By Jerry — Full-Stack Product Engineer",
-  description:
-    "Code By Jerry designs and builds brand websites, Shopify and e-commerce stores, SaaS products, custom web apps and mobile apps — React, Next.js, Node, Laravel, Shopify and WordPress, with SEO built in.",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: defaultTitle,
+    template: `%s — ${site.name}`,
+  },
+  description,
   alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: site.name,
+    title: defaultTitle,
+    description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: defaultTitle,
+    description,
+  },
 };
 
-// Runs before first paint so a dark-theme visitor never sees a light flash.
-const themeScript = `(function(){try{var s=localStorage.getItem("theme");var d=s?s==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.dataset.theme=d?"dark":"light";}catch(e){}})();`;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${siteUrl}/#person`,
+      name: site.name,
+      jobTitle: site.role,
+      url: siteUrl,
+      email: site.email,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: site.location,
+      },
+      sameAs: [site.linkedin, site.github],
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": `${siteUrl}/#service`,
+      name: site.name,
+      description,
+      url: siteUrl,
+      email: site.email,
+      areaServed: site.location,
+      provider: {
+        "@id": `${siteUrl}/#person`,
+      },
+      sameAs: [site.linkedin, site.github],
+    },
+  ],
+};
+
+// Dark theme is the default; only switch to light when explicitly saved by the visitor.
+const themeScript = `(function(){try{var s=localStorage.getItem("theme");document.documentElement.dataset.theme=s==="light"?"light":"dark";}catch(e){document.documentElement.dataset.theme="dark";}})();`;
 
 export default function RootLayout({
   children,
@@ -39,13 +91,23 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-theme="dark"
       className={`${display.variable} ${body.variable} ${mono.variable}`}
       suppressHydrationWarning
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
       </head>
-      <body>{children}</body>
+      <body>
+        <a className="skip-link" href="#main-content">
+          Skip to content
+        </a>
+        {children}
+      </body>
     </html>
   );
 }

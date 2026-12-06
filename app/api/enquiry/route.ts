@@ -1,18 +1,74 @@
 import { NextResponse } from "next/server";
 
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+// Stricter email check: valid local part (no consecutive/edge dots), domain labels, >=2 char TLD.
+const EMAIL =
+  /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
+
+const LIMITS = {
+  nameMin: 2,
+  nameMax: 120,
+  emailMax: 200,
+  businessMax: 160,
+  serviceMax: 90,
+  briefMin: 20,
+  briefMax: 4000,
+} as const;
+
+const RATE_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
+const RATE_MAX_REQUESTS = 5;
+
+// TODO: Replace in-memory Map with Upstash Redis or Vercel KV for persistence across serverless instances.
+const rateBuckets = new Map<string, { count: number; resetAt: number }>();
 
 type Enquiry = {
-  name?: string;
-  email?: string;
-  business?: string;
-  service?: string;
-  brief?: string;
-  website?: string;
+  name?: unknown;
+  email?: unknown;
+  business?: unknown;
+  service?: unknown;
+  brief?: unknown;
+  website?: unknown;
 };
 
-const trim = (value: unknown, max: number) =>
-  typeof value === "string" ? value.trim().slice(0, max) : "";
+function getClientIp(request: Request): string {
+  const forwarded = request.headers.get("x-forwarded-for");
+  if (forwarded) {
+    const first = forwarded.split(",")[0]?.trim();
+    if (first) return first;
+  }
+  return request.headers.get("x-real-ip")?.trim() || "unknown";
+}
+
+function isRateLimited(ip: string, now = Date.now()): { limited: boolean; retryAfterSec: number } {
+  if (rateBuckets.size > 1000) {
+    for (const [key, entry] of rateBuckets) {
+      if (entry.resetAt <= now) rateBuckets.delete(key);
+    }
+  }
+
+  const current = rateBuckets.get(ip);
+  if (!current || current.resetAt <= now) {
+    rateBuckets.set(ip, { count: 1, resetAt: now + RATE_WINDOW_MS });
+    return { limited: false, retryAfterSec: 0 };
+  }
+
+  if (current.count >= RATE_MAX_REQUESTS) {
+    return {
+      limited: true,
+      retryAfterSec: Math.max(1, Math.ceil((current.resetAt - now) / 1000)),
+    };
+  }
+
+  current.count += 1;
+  return { limited: false, retryAfterSec: 0 };
+}
+
+const cleanString = (value: unknown): string =>
+  typeof value === "string" ? value.trim() : "";
+
+const hasDoubleDots = (email: string): boolean => {
+  const [local] = email.split("@");
+  return !local || local.startsWith(".") || local.endsWith(".") || local.includes("..");
+};
 
 const escapeHtml = (value: string) =>
   value
@@ -23,10 +79,29 @@ const escapeHtml = (value: string) =>
     .replace(/'/g, "&#39;");
 
 export async function POST(request: Request) {
+  const ip = getClientIp(request);
+  const rate = isRateLimited(ip);
+  if (rate.limited) {
+    return NextResponse.json(
+      {
+        error:
+          "Too many enquiries sent. Please wait a few minutes or email hello@codebyjerry.online.",
+      },
+      {
+        status: 429,
+        headers: { "Retry-After": String(rate.retryAfterSec) },
+      },
+    );
+  }
+
   let body: Enquiry;
 
   try {
-    body = (await request.json()) as Enquiry;
+    const parsed: unknown = await request.json();
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
+    }
+    body = parsed as Enquiry;
   } catch {
     return NextResponse.json({ error: "Could not read the form." }, { status: 400 });
   }
@@ -36,23 +111,49 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true });
   }
 
-  const name = trim(body.name, 120);
-  const email = trim(body.email, 200);
-  const business = trim(body.business, 160);
-  const service = trim(body.service, 90);
-  const brief = trim(body.brief, 4000);
+  const name = cleanString(body.name);
+  const email = cleanString(body.email);
+  const business = cleanString(body.business);
+  const service = cleanString(body.service);
+  const brief = cleanString(body.brief);
 
-  if (!name) {
+  if (name.length < LIMITS.nameMin) {
     return NextResponse.json({ error: "Please add your name." }, { status: 400 });
   }
+  if (name.length > LIMITS.nameMax) {
+    return NextResponse.json(
+      { error: `Name must be ${LIMITS.nameMax} characters or fewer.` },
+      { status: 400 },
+    );
+  }
 
-  if (!EMAIL.test(email)) {
+  if (email.length > LIMITS.emailMax || !EMAIL.test(email) || hasDoubleDots(email)) {
     return NextResponse.json({ error: "Please add a valid email address." }, { status: 400 });
   }
 
-  if (brief.length < 20) {
+  if (business.length > LIMITS.businessMax) {
+    return NextResponse.json(
+      { error: `Business name must be ${LIMITS.businessMax} characters or fewer.` },
+      { status: 400 },
+    );
+  }
+
+  if (service.length > LIMITS.serviceMax) {
+    return NextResponse.json(
+      { error: `Service selection must be ${LIMITS.serviceMax} characters or fewer.` },
+      { status: 400 },
+    );
+  }
+
+  if (brief.length < LIMITS.briefMin) {
     return NextResponse.json(
       { error: "Tell me a little more — at least a sentence about the project." },
+      { status: 400 },
+    );
+  }
+  if (brief.length > LIMITS.briefMax) {
+    return NextResponse.json(
+      { error: `Project brief must be ${LIMITS.briefMax} characters or fewer.` },
       { status: 400 },
     );
   }
@@ -60,12 +161,13 @@ export async function POST(request: Request) {
   const apiKey = process.env.RESEND_API_KEY;
 
   if (!apiKey) {
+    console.error("Enquiry API misconfigured: RESEND_API_KEY environment variable is missing.");
     return NextResponse.json(
       {
         error:
-          "The form is not connected to an inbox yet. Email hello@codebyjerry.online or message WhatsApp and it will reach me.",
+          "Unable to send your enquiry right now. Please email hello@codebyjerry.online or message on WhatsApp.",
       },
-      { status: 503 },
+      { status: 500 },
     );
   }
 
@@ -122,21 +224,24 @@ export async function POST(request: Request) {
     });
 
     if (!response.ok) {
-      console.error("Resend rejected the enquiry", response.status, await response.text());
+      // Log status only; never log API key or full enquiry body.
+      console.error("Resend API error while sending enquiry", { status: response.status });
       return NextResponse.json(
         {
           error:
-            "That did not go through. Email hello@codebyjerry.online or message WhatsApp and it will reach me.",
+            "That did not go through. Email hello@codebyjerry.online or message me on WhatsApp and I will pick it up there.",
         },
         { status: 502 },
       );
     }
   } catch (error) {
-    console.error("Enquiry send failed", error);
+    console.error("Enquiry send failed", {
+      reason: error instanceof Error ? error.message : "unknown",
+    });
     return NextResponse.json(
       {
         error:
-          "That did not go through. Email hello@codebyjerry.online or message WhatsApp and it will reach me.",
+          "That did not go through. Email hello@codebyjerry.online or message me on WhatsApp and I will pick it up there.",
       },
       { status: 502 },
     );

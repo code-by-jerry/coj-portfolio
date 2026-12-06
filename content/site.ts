@@ -1,6 +1,6 @@
 /**
- * All copy lives here. Replace the placeholders with real content — nothing in
- * the components needs to change.
+ * All copy lives here. Replace with real content — nothing in the components
+ * needs to change.
  */
 
 export const site = {
@@ -29,7 +29,7 @@ export const hero = {
   lead: "I design and build the websites and software a business actually runs on — brand sites, Shopify stores, SaaS products, custom web apps and mobile apps. One person, brief to launch, SEO included.",
   link: { label: "Selected work", href: "#work" },
   image: {
-    src: "/images/portrait.jpg",
+    src: "https://ik.imagekit.io/codebyjerry/assets/Cinematic%20Nighttime%20Developer%20Workspace.webp",
     alt: "Code By Jerry at his desk, working across two monitors at night",
     caption: "FIG. 01 — CODE BY JERRY, AT WORK · BANGALORE",
   },
@@ -86,10 +86,64 @@ export type ArchiveWork = {
   image: { src: string; alt: string; fit?: "cover" | "contain" };
 };
 
+export type BrandLogo = {
+  name: string;
+  src: string;
+  href: string;
+};
+
 export const works = {
   number: "03",
   title: "Selected works",
   meta: "01 — 16",
+  brandsNote: "Brands & businesses shipped for",
+  brands: [
+    {
+      name: "Tilde",
+      src: "https://ik.imagekit.io/codebyjerry/assets/logo-tilde-sym.webp?updatedAt=1794586759694",
+      href: "https://tildeonline.com/",
+    },
+    {
+      name: "Mikazo Watches",
+      src: "https://ik.imagekit.io/codebyjerry/assets/mikazo-logo-black.avif?updatedAt=1794587073284",
+      href: "https://mikazo.in/",
+    },
+    {
+      name: "Weblanks",
+      src: "https://ik.imagekit.io/codebyjerry/assets/weblanks-logo-black_320x.avif?updatedAt=1794588054988",
+      href: "https://weblanks.com/",
+    },
+    {
+      name: "Fitobee",
+      src: "https://ik.imagekit.io/codebyjerry/assets/fitobee_logo.webp?updatedAt=1794587504659",
+      href: "https://fitobee.com/",
+    },
+    {
+      name: "onlybambuu",
+      src: "https://ik.imagekit.io/codebyjerry/assets/only%20bambuu%20logo.webp?updatedAt=1794589412874",
+      href: "https://onlybambuu.in/",
+    },
+    {
+      name: "Sri Shanmuga Silks",
+      src: "https://ik.imagekit.io/codebyjerry/assets/SSS-Logo.webp?updatedAt=1794587776026",
+      href: "https://srishanmugasilks.com/",
+    },
+    {
+      name: "Lotus International",
+      src: "https://ik.imagekit.io/codebyjerry/assets/lotusintl-logo.png?updatedAt=1794587889242",
+      href: "https://lotusinternationaltextiles.com/",
+    },
+    {
+      name: "Wepix Sourcing",
+      src: "https://ik.imagekit.io/codebyjerry/assets/wepixsourcing-logo.webp?updatedAt=1794588300740",
+      href: "https://wepixsourcing.com/",
+    },
+    {
+      name: "Krishna Hosierys",
+      src: "https://ik.imagekit.io/codebyjerry/assets/KH_Logo.webp?updatedAt=1794589296134",
+      href: "https://www.krishnahosierys.com/",
+    },
+  ] satisfies BrandLogo[],
   projects: [
     {
       number: "01",
@@ -116,24 +170,24 @@ export const works = {
     {
       number: "02",
       index: "02 / 16",
-      domain: "Food & Grocery",
-      title: "JIPPYMART.",
+      domain: "Watches & Accessories",
+      title: "MIKAZO WATCHES.",
       summary:
-        "An everyday-essentials online mart: delivery area check, category-led browsing, live offers and a cart built for the weekly repeat order.",
+        "A luxury watch and accessories storefront — curated Signature Series hero, mens and womens collections, bracelet stacks, wishlist and quick cart flows.",
       facts: [
-        { label: "Category", value: "Food & Grocery" },
-        { label: "Type", value: "Online mart" },
-        { label: "Surface", value: "Web storefront" },
+        { label: "Category", value: "Watch Brand" },
+        { label: "Type", value: "D2C storefront" },
+        { label: "Surface", value: "Web & mobile" },
         { label: "Year", value: "2025" },
       ],
       theme: "dark",
       layout: "wide",
       image: {
-        src: "/images/works/jippymart.webp",
-        alt: "JippyMart online mart homepage with a search bar, category tiles and daily offers",
-        caption: "FIG. 03 — JIPPYMART, MART HOMEPAGE",
+        src: "/images/works/mikazo.webp",
+        alt: "Mikazo Watches storefront homepage featuring the Signature Collection and navigation",
+        caption: "FIG. 03 — MIKAZO WATCHES, STOREFRONT HOMEPAGE",
       },
-      href: "https://jippymart.in/mart/",
+      href: "https://mikazo.in/",
     },
     {
       number: "03",
@@ -160,24 +214,24 @@ export const works = {
     {
       number: "04",
       index: "04 / 16",
-      domain: "Property Services",
-      title: "AREA24ONE.",
+      domain: "Men's Streetwear",
+      title: "WEBLANKS.",
       summary:
-        "A multi-service property platform that routes one enquiry to construction, interiors or real estate — service selection, consultation intake and lead hand-off.",
+        "An oversized streetwear and acid-wash essentials storefront — editorial campaign layout, collection filtering, wishlist and fast mobile checkout.",
       facts: [
-        { label: "Category", value: "Property services" },
-        { label: "Type", value: "Multi-service platform" },
-        { label: "Surface", value: "Web platform" },
+        { label: "Category", value: "Men's Fashion" },
+        { label: "Type", value: "D2C storefront" },
+        { label: "Surface", value: "Web & mobile" },
         { label: "Year", value: "2025" },
       ],
       theme: "light",
       layout: "wide",
       image: {
-        src: "/images/works/area24one.webp",
-        alt: "Area24One platform homepage listing construction, interiors and real estate services",
-        caption: "FIG. 05 — AREA24ONE, SERVICE PLATFORM",
+        src: "/images/works/weblanks.webp",
+        alt: "Weblanks streetwear storefront homepage featuring oversized acid-wash collection",
+        caption: "FIG. 05 — WEBLANKS, STOREFRONT HOMEPAGE",
       },
-      href: "https://area24one.com/",
+      href: "https://weblanks.com/",
     },
   ] satisfies Project[],
   archive: {
@@ -187,17 +241,28 @@ export const works = {
     items: [
       {
         number: "05",
-        title: "MIKAZO WATCHES",
-        category: "Watch Brand",
+        title: "JIPPYMART",
+        category: "Food & Grocery",
         year: "2025",
-        href: "https://mikazo.in/",
+        href: "https://jippymart.in/mart/",
         image: {
-          src: "/images/works/mikazo.webp",
-          alt: "Mikazo Watches storefront homepage",
+          src: "/images/works/jippymart.webp",
+          alt: "JippyMart online mart homepage with a search bar, category tiles and daily offers",
         },
       },
       {
         number: "06",
+        title: "AREA24ONE",
+        category: "Property Services",
+        year: "2025",
+        href: "https://area24one.com/",
+        image: {
+          src: "/images/works/area24one.webp",
+          alt: "Area24One platform homepage listing construction, interiors and real estate services",
+        },
+      },
+      {
+        number: "07",
         title: "ONLYBAMBUU",
         category: "Knitwear Brand",
         year: "2025",
@@ -208,7 +273,7 @@ export const works = {
         },
       },
       {
-        number: "07",
+        number: "08",
         title: "FITOBEE",
         category: "Men's Fashion",
         year: "2025",
@@ -219,7 +284,7 @@ export const works = {
         },
       },
       {
-        number: "08",
+        number: "09",
         title: "SRISHANMUGASILKS",
         category: "Saree Brand",
         year: "2025",
@@ -230,7 +295,7 @@ export const works = {
         },
       },
       {
-        number: "09",
+        number: "10",
         title: "LOTUS INTERNATIONAL",
         category: "Apparel Website",
         year: "2025",
@@ -238,17 +303,6 @@ export const works = {
         image: {
           src: "/images/works/lotus-international.webp",
           alt: "Lotus International apparel website homepage",
-        },
-      },
-      {
-        number: "10",
-        title: "WEBLANKS",
-        category: "Men's Fashion Brand",
-        year: "2025",
-        href: "https://weblanks.com/",
-        image: {
-          src: "/images/works/weblanks.webp",
-          alt: "Weblanks streetwear storefront homepage",
         },
       },
       {
@@ -286,16 +340,6 @@ export const works = {
       },
       {
         number: "14",
-        title: "AREA24REALTY",
-        category: "Real Estate",
-        year: "2025",
-        image: {
-          src: "/images/works/area24realty.webp",
-          alt: "Area24Realty luxury property advisory homepage",
-        },
-      },
-      {
-        number: "15",
         title: "NESTHETIX DESIGNS",
         category: "Interior Design",
         year: "2025",
@@ -303,6 +347,16 @@ export const works = {
         image: {
           src: "/images/works/nesthetix-designs.webp",
           alt: "Nesthetix Designs interior design website homepage",
+        },
+      },
+      {
+        number: "15",
+        title: "AREA24REALTY",
+        category: "Real Estate",
+        year: "2025",
+        image: {
+          src: "/images/works/area24realty.webp",
+          alt: "Area24Realty luxury property advisory homepage",
         },
       },
       {
@@ -352,9 +406,9 @@ export const stack = {
     },
   ],
   image: {
-    src: "/images/interior.jpg",
-    alt: "Placeholder: an empty minimal interior with daylight",
-    caption: "FIG. 08 — ROOM FOR THE NEXT FEATURE, PLACEHOLDER IMAGE",
+    src: "/images/hero.jpg",
+    alt: "Matte black mechanical keyboard, leather notebook and ceramic cup on a desk",
+    caption: "FIG. 06 — STUDIO DESK, TOOLS AT WORK",
   },
 };
 
@@ -391,7 +445,7 @@ export const approach = {
   ],
   quote: "The fastest page is the one that never has to load.",
   quoteMeta: "WORKING MAXIM · CODE BY JERRY",
-  link: { label: "About me", href: "#contact" },
+  link: { label: "Start a project", href: "#contact" },
 };
 
 export const contact = {
