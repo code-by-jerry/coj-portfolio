@@ -19,9 +19,9 @@ export const site = {
 };
 
 export const nav = [
-  { index: "01", label: "Work", href: "#work" },
-  { index: "02", label: "Stack", href: "#stack" },
-  { index: "03", label: "Contact", href: "#contact" },
+  { index: "01", label: "Work", href: "/#work" },
+  { index: "02", label: "Stack", href: "/#stack" },
+  { index: "03", label: "Contact", href: "/#contact" },
 ];
 
 export const hero = {
@@ -36,7 +36,7 @@ export const hero = {
 };
 
 export const manifesto = {
-  number: "02",
+  number: "03",
   title: "Manifesto",
   meta: "DESIGN · BUILD · SHIP",
   headline: "SHIP WHAT HOLDS UP.",
@@ -93,7 +93,7 @@ export type BrandLogo = {
 };
 
 export const works = {
-  number: "03",
+  number: "02",
   title: "Selected works",
   meta: "01 — 16",
   brandsNote: "Brands & businesses shipped for",

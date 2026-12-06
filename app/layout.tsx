@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DM_Sans, IBM_Plex_Mono, Space_Grotesk } from "next/font/google";
+import { FloatingEnquiry } from "@/components/floating-enquiry";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -102,11 +103,12 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body>
+      <body suppressHydrationWarning>
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
         {children}
+        <FloatingEnquiry />
       </body>
     </html>
   );

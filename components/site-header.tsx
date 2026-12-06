@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { nav, site } from "@/content/site";
@@ -64,18 +65,18 @@ export function SiteHeader() {
     <>
       <header className="site-header">
         <div className="shell site-header__inner">
-          <a className="brand" href="#top" aria-label={`${site.name} — home`}>
+          <Link className="brand" href="/" aria-label={`${site.name} — home`}>
             {site.name}
-          </a>
+          </Link>
           <span className="mono header-role">{site.role}</span>
 
           <div className="header-tools">
             <nav className="header-nav mono" aria-label="Primary">
               {nav.map((item) => (
-                <a key={item.href} className="nav-link" href={item.href}>
+                <Link key={item.href} className="nav-link" href={item.href}>
                   <span className="nav-link__num">{item.index}</span>
                   <span>{item.label}</span>
-                </a>
+                </Link>
               ))}
             </nav>
 
@@ -119,7 +120,7 @@ export function SiteHeader() {
 
           <nav className="menu__links" aria-label="Menu">
             {nav.map((item) => (
-              <a
+              <Link
                 key={item.href}
                 className="menu__link"
                 href={item.href}
@@ -127,7 +128,7 @@ export function SiteHeader() {
               >
                 <span className="mono">{item.index}</span>
                 <span className="menu__label">{item.label}</span>
-              </a>
+              </Link>
             ))}
           </nav>
 

@@ -8,17 +8,25 @@ type ArchiveProps = {
   items: ArchiveWork[];
 };
 
-export function WorkArchive({ archive }: { archive: ArchiveProps }) {
+export function WorkArchive({
+  archive,
+  showHead = true,
+}: {
+  archive: ArchiveProps;
+  showHead?: boolean;
+}) {
   return (
     <div className="shell">
       <div className="work-archive">
-        <div className="work-archive__head">
-          <div>
-            <h3 className="work-archive__title">{archive.title}</h3>
-            <p className="work-archive__note">{archive.note}</p>
+        {showHead ? (
+          <div className="work-archive__head">
+            <div>
+              <h3 className="work-archive__title">{archive.title}</h3>
+              <p className="work-archive__note">{archive.note}</p>
+            </div>
+            <span className="mono mono--sm work-archive__count">{archive.meta}</span>
           </div>
-          <span className="mono mono--sm work-archive__count">{archive.meta}</span>
-        </div>
+        ) : null}
 
         <ul className="work-archive__grid">
           {archive.items.map((item) => {

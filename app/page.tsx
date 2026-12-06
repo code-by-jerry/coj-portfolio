@@ -1,20 +1,20 @@
 import Image from "next/image";
+import Link from "next/link";
 import { BrandProof } from "@/components/brand-proof";
 import { EnquiryForm } from "@/components/enquiry-form";
 import { PillarsSection } from "@/components/pillars-section";
 import { ProjectCard } from "@/components/project";
 import { SectionHead } from "@/components/section-head";
+import ServicesSection from "@/components/services-section";
+import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { SpecList } from "@/components/spec-list";
 import SystemDiagram from "@/components/SystemDiagram";
-import { WorkArchive } from "@/components/work-archive";
 import {
   approach,
   contact,
-  footer,
   hero,
   manifesto,
-  nav,
   site,
   stack,
   works,
@@ -61,7 +61,29 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 02 — Manifesto */}
+        {/* 02 — Selected works */}
+        <section className="works" id="work">
+          <div className="shell">
+            <SectionHead number={works.number} title={works.title} meta={works.meta} />
+          </div>
+
+          <BrandProof note={works.brandsNote} brands={works.brands} />
+
+          {works.projects.map((project) => (
+            <ProjectCard key={project.index} project={project} />
+          ))}
+
+          <div className="shell">
+            <div className="works__more">
+              <p className="mono mono--sm muted">{works.archive.note}</p>
+              <Link className="btn btn--outline" href="/work">
+                View all works <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* 03 — Manifesto */}
         <section className="section theme-dark" id="manifesto">
           <div className="shell">
             <SectionHead
@@ -84,20 +106,8 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 03 — Selected works */}
-        <section className="works" id="work">
-          <div className="shell">
-            <SectionHead number={works.number} title={works.title} meta={works.meta} />
-          </div>
-
-          <BrandProof note={works.brandsNote} brands={works.brands} />
-
-          {works.projects.map((project) => (
-            <ProjectCard key={project.index} project={project} />
-          ))}
-
-          <WorkArchive archive={works.archive} />
-        </section>
+        {/* Services */}
+        <ServicesSection />
 
         {/* 04 — Stack */}
         <section className="section stack" id="stack">
@@ -205,44 +215,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="site-footer">
-        <div className="shell">
-          <div className="footer__top">
-            <p className="footer__statement">
-              {site.footerStatement.map((line) => (
-                <span key={line}>{line}</span>
-              ))}
-            </p>
-
-            <div className="footer__col">
-              <h3 className="mono mono--sm">Index</h3>
-              <ul className="footer__list mono">
-                {nav.map((item) => (
-                  <li key={item.href}>
-                    <a href={item.href}>
-                      {item.index} {item.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="footer__col footer__col--studio">
-              <h3 className="mono mono--sm">{footer.studio.title}</h3>
-              <p className="muted">{footer.studio.lines.join(" ")}</p>
-            </div>
-          </div>
-
-          <div className="footer__credits mono mono--sm">
-            <span>{footer.credits}</span>
-            <a href="#top">Back to top ↑</a>
-          </div>
-
-          <div className="footer__wordmark" aria-hidden="true">
-            {site.name}
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </>
   );
 }
