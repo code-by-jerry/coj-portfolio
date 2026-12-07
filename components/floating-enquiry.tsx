@@ -1,9 +1,11 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { EnquiryForm } from "@/components/enquiry-form";
 
 export function FloatingEnquiry() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -56,6 +58,10 @@ export function FloatingEnquiry() {
       document.documentElement.classList.remove("modal-open");
     };
   }, [open, closeModal]);
+
+  if (pathname?.startsWith("/admin")) {
+    return null;
+  }
 
   return (
     <>

@@ -30,7 +30,8 @@ export const site = {
 export const nav = [
   { index: "01", label: "Work", href: "/#work" },
   { index: "02", label: "Stack", href: "/#stack" },
-  { index: "03", label: "Contact", href: "/#contact" },
+  { index: "03", label: "Blog", href: "/blog" },
+  { index: "04", label: "Contact", href: "/#contact" },
 ];
 
 export const hero = {

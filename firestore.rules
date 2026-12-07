@@ -1,0 +1,30 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isValidPostPayload(data) {
+      return data.title is string
+        && data.title.size() > 0
+        && data.title.size() <= 200
+        && data.slug is string
+        && data.slug.size() > 0
+        && data.slug.size() <= 120
+        && data.published is bool
+        && (!("coverImage" in data) || (data.coverImage is string && data.coverImage.size() <= 2048))
+        && (!("coverImageFileId" in data) || (data.coverImageFileId is string && data.coverImageFileId.size() <= 256));
+    }
+
+    match /posts/{postId} {
+      // Public visitors can only read published articles; authenticated admin can read drafts too.
+      allow read: if resource.data.published == true || request.auth != null;
+
+      // Only authenticated Firebase users (your admin account) can write valid blog posts.
+      allow create, update: if request.auth != null && isValidPostPayload(request.resource.data);
+      allow delete: if request.auth != null;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
