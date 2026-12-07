@@ -85,6 +85,8 @@ function mapDocument(doc: FirestoreDocument): BlogPost | null {
 async function runPostsQuery(
   structuredQuery: Record<string, unknown>,
 ): Promise<BlogPost[]> {
+  if (!firebaseConfig.projectId) return [];
+
   try {
     const response = await fetch(FIRESTORE_QUERY_URL, {
       method: "POST",

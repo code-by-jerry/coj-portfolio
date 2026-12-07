@@ -15,7 +15,6 @@ const LIMITS = {
 } as const;
 
 const SPLITFORMS_ENDPOINT = "https://splitforms.com/api/submit";
-const DEFAULT_SPLITFORMS_ACCESS_KEY = "fb96f3520a004414a6235358a73e07ea";
 
 const RATE_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
 const RATE_MAX_REQUESTS = 5;
@@ -153,8 +152,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const accessKey =
-    process.env.SPLITFORMS_ACCESS_KEY || DEFAULT_SPLITFORMS_ACCESS_KEY;
+  const accessKey = process.env.SPLITFORMS_ACCESS_KEY?.trim();
 
   if (!accessKey) {
     console.error("Enquiry API misconfigured: SPLITFORMS_ACCESS_KEY is missing.");

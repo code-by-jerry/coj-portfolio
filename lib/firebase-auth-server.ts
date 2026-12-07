@@ -24,7 +24,7 @@ type LookupResponse = {
 export async function verifyFirebaseIdToken(
   idToken: string,
 ): Promise<VerifiedAdmin | null> {
-  if (!idToken || idToken.length < 20) return null;
+  if (!idToken || idToken.length < 20 || !firebaseConfig.apiKey) return null;
 
   try {
     const response = await fetch(
