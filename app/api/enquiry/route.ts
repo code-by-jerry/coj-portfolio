@@ -14,6 +14,9 @@ const LIMITS = {
   briefMax: 4000,
 } as const;
 
+const SPLITFORMS_ENDPOINT = "https://splitforms.com/api/submit";
+const DEFAULT_SPLITFORMS_ACCESS_KEY = "fb96f3520a004414a6235358a73e07ea";
+
 const RATE_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
 const RATE_MAX_REQUESTS = 5;
 
@@ -69,14 +72,6 @@ const hasDoubleDots = (email: string): boolean => {
   const [local] = email.split("@");
   return !local || local.startsWith(".") || local.endsWith(".") || local.includes("..");
 };
-
-const escapeHtml = (value: string) =>
-  value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
 
 export async function POST(request: Request) {
   const ip = getClientIp(request);
@@ -158,10 +153,11 @@ export async function POST(request: Request) {
     );
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
+  const accessKey =
+    process.env.SPLITFORMS_ACCESS_KEY || DEFAULT_SPLITFORMS_ACCESS_KEY;
 
-  if (!apiKey) {
-    console.error("Enquiry API misconfigured: RESEND_API_KEY environment variable is missing.");
+  if (!accessKey) {
+    console.error("Enquiry API misconfigured: SPLITFORMS_ACCESS_KEY is missing.");
     return NextResponse.json(
       {
         error:
@@ -171,61 +167,38 @@ export async function POST(request: Request) {
     );
   }
 
-  const from = process.env.RESEND_FROM || "Code By Jerry <enquiries@codebyjerry.online>";
-  const to = process.env.ENQUIRY_TO || "hello@codebyjerry.online";
-
-  const rows: [string, string][] = [
-    ["Name", name],
-    ["Email", email],
-    ["Business", business || "—"],
-    ["Needs", service || "—"],
-  ];
-
-  const html = `
-    <div style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#191b1a;line-height:1.6">
-      <p style="font-family:ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#444640;margin:0 0 20px">
-        New enquiry · codebyjerry.online
-      </p>
-      <table style="border-collapse:collapse;margin-bottom:24px">${rows
-        .map(
-          ([label, value]) =>
-            `<tr><td style="padding:4px 20px 4px 0;font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#444640;vertical-align:top">${label}</td><td style="padding:4px 0;font-size:15px">${escapeHtml(value)}</td></tr>`,
-        )
-        .join("")}</table>
-      <p style="font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#444640;margin:0 0 8px">Brief</p>
-      <p style="white-space:pre-wrap;margin:0;font-size:15px">${escapeHtml(brief)}</p>
-    </div>
-  `;
-
-  const text = [
-    "New enquiry · codebyjerry.online",
-    "",
-    ...rows.map(([label, value]) => `${label}: ${value}`),
-    "",
-    "Brief:",
-    brief,
-  ].join("\n");
-
   try {
-    const response = await fetch("https://api.resend.com/emails", {
+    const response = await fetch(SPLITFORMS_ENDPOINT, {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
+        Accept: "application/json",
       },
       body: JSON.stringify({
-        from,
-        to: [to],
-        reply_to: email,
+        access_key: accessKey,
+        name,
+        email,
+        business: business || "—",
+        service: service || "—",
+        message: brief,
         subject: `New enquiry — ${name}${service ? ` · ${service}` : ""}`,
-        html,
-        text,
+        replyto: email,
+        from_name: "Code By Jerry",
+        botcheck: "",
       }),
     });
 
-    if (!response.ok) {
-      // Log status only; never log API key or full enquiry body.
-      console.error("Resend API error while sending enquiry", { status: response.status });
+    const result = (await response.json().catch(() => ({}))) as {
+      success?: boolean;
+      code?: string;
+    };
+
+    if (!response.ok || result.success !== true) {
+      // Log status/code only; never log access key or full enquiry body.
+      console.error("SplitForms API error while sending enquiry", {
+        status: response.status,
+        code: result.code,
+      });
       return NextResponse.json(
         {
           error:

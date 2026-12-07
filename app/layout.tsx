@@ -25,9 +25,9 @@ const mono = IBM_Plex_Mono({
 });
 
 const siteUrl = site.domain ? `https://${site.domain}` : "https://codebyjerry.online";
-const defaultTitle = `${site.name} — ${site.role}`;
+const defaultTitle = `${site.name} — ${site.role} | Bangalore & Tamil Nadu`;
 const description =
-  "Code By Jerry designs and builds brand websites, Shopify and e-commerce stores, SaaS products, custom web apps and mobile apps — React, Next.js, Node, Laravel, Shopify and WordPress, with SEO built in.";
+  "Freelance full-stack developer serving Bangalore, Chennai, Coimbatore, Tiruppur & Tamil Nadu — e-commerce & Shopify stores, fashion brand websites, business & branding sites, business operations software, and mobile apps.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -36,6 +36,18 @@ export const metadata: Metadata = {
     template: `%s — ${site.name}`,
   },
   description,
+  keywords: [
+    "freelance developer bangalore",
+    "freelance web developer chennai",
+    "freelance developer coimbatore",
+    "freelance developer tamil nadu",
+    "freelance full stack developer india",
+    "shopify ecommerce developer",
+    "fashion brand website developer",
+    "business operations software developer",
+    "mobile app developer for business",
+    "business website and branding developer",
+  ],
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
@@ -59,26 +71,30 @@ const jsonLd = {
       "@id": `${siteUrl}/#person`,
       name: site.name,
       jobTitle: site.role,
+      description,
       url: siteUrl,
       email: site.email,
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: site.location,
+      knowsAbout: site.specialties,
+      homeLocation: {
+        "@type": "Place",
+        name: "Bangalore, Karnataka & Tiruppur, Tamil Nadu, India",
       },
       sameAs: [site.linkedin, site.github],
     },
     {
-      "@type": "ProfessionalService",
+      "@type": "Service",
       "@id": `${siteUrl}/#service`,
-      name: site.name,
+      name: `${site.name} — ${site.role}`,
+      serviceType: site.specialties,
       description,
       url: siteUrl,
-      email: site.email,
-      areaServed: site.location,
+      areaServed: site.areas.map((name) => ({
+        "@type": name === "Tamil Nadu" ? "State" : "City",
+        name,
+      })),
       provider: {
         "@id": `${siteUrl}/#person`,
       },
-      sameAs: [site.linkedin, site.github],
     },
   ],
 };

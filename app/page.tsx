@@ -9,6 +9,7 @@ import ServicesSection from "@/components/services-section";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { SpecList } from "@/components/spec-list";
+import StackList from "@/components/stack-list";
 import SystemDiagram from "@/components/SystemDiagram";
 import {
   approach,
@@ -124,7 +125,7 @@ export default function Home() {
               </div>
             </div>
 
-            <SpecList items={stack.items} />
+            <StackList />
 
             <div className="stack__figure">
               <SystemDiagram />

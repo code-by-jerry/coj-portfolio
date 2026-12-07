@@ -5,17 +5,26 @@
 
 export const site = {
   name: "Code By Jerry",
-  role: "Full-Stack Product Engineer",
+  role: "Freelance Full-Stack Developer",
   email: "hello@codebyjerry.online",
   phone: "+91 70929236243",
   whatsapp: "https://wa.me/9170929236243",
   github: "https://github.com/code-by-jerry",
   linkedin: "https://www.linkedin.com/in/code-by-jerry/",
   domain: "codebyjerry.online",
-  location: "Bangalore · Tiruppur",
+  location: "Bangalore · Chennai · Coimbatore · Tiruppur",
+  areas: ["Bangalore", "Chennai", "Coimbatore", "Tiruppur", "Tamil Nadu"],
+  specialties: [
+    "E-commerce & Shopify Development",
+    "Fashion Brand Websites",
+    "Business Websites & Branding",
+    "Business Operations Software",
+    "Mobile Apps for Business",
+    "Full-Stack Web Applications & Technical SEO",
+  ],
   statement: "IDEA IN, PRODUCT OUT.",
   footerStatement: ["IDEA IN,", "PRODUCT OUT."],
-  credits: "FULL-STACK PRODUCT ENGINEER — WEB · COMMERCE · SAAS · APPS",
+  credits: "FREELANCE FULL-STACK DEVELOPER — WEB · E-COMMERCE · OPERATIONS · MOBILE APPS",
 };
 
 export const nav = [
@@ -26,7 +35,7 @@ export const nav = [
 
 export const hero = {
   title: ["IDEA IN,", "PRODUCT", "OUT."],
-  lead: "I design and build the websites and software a business actually runs on — brand sites, Shopify stores, SaaS products, custom web apps and mobile apps. One person, brief to launch, SEO included.",
+  lead: "Independent freelance full-stack developer building e-commerce and Shopify stores, fashion brand websites, business and branding sites, operations software, and mobile apps for businesses across Bangalore, Chennai, Coimbatore, and Tamil Nadu.",
   link: { label: "Selected work", href: "#work" },
   image: {
     src: "https://ik.imagekit.io/codebyjerry/assets/Cinematic%20Nighttime%20Developer%20Workspace.webp",
@@ -453,7 +462,7 @@ export const contact = {
   title: "Contact",
   meta: "ENQUIRIES",
   headline: ["LET'S BUILD", "WHAT COMES", "NEXT."],
-  copy: "Open for new enquiries — a brand or business website, a Shopify store, a SaaS product, a custom web app or a mobile app. Send the brief, the deadline and the stack you are stuck with; I reply within two working days.",
+  copy: "Available for freelance projects across Bangalore, Chennai, Coimbatore, Tamil Nadu, and remote — e-commerce & fashion brand sites, business websites, branding, operations tools, and mobile apps for business. Send the brief and timeline; I reply within two working days.",
   actions: [
     { label: "Start a project", href: "mailto:hello@codebyjerry.online", style: "solid" as const },
     { label: "WhatsApp", href: site.whatsapp, style: "outline" as const },
@@ -497,6 +506,9 @@ export const enquiry = {
 
 export const footer = {
   index: nav,
-  studio: { title: "Studio", lines: ["Brand sites, stores and", "product builds, end to end."] },
-  credits: "CODE BY JERRY — FULL-STACK PRODUCT ENGINEER · BUILT WITH NEXT.JS",
+  studio: {
+    title: "Freelance",
+    lines: ["Independent developer —", "e-commerce, web, operations & apps."],
+  },
+  credits: "CODE BY JERRY — FREELANCE FULL-STACK DEVELOPER · BUILT WITH NEXT.JS",
 };

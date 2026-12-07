@@ -6,19 +6,22 @@ import { SiteHeader } from "@/components/site-header";
 import { WorkArchive } from "@/components/work-archive";
 import { type ArchiveWork, site, works } from "@/content/site";
 
+const workDescription =
+  `Shipped e-commerce storefronts, fashion brand websites, business & branding sites, and business operations systems by ${site.name} — freelance developer serving Bangalore, Chennai, Coimbatore, and Tamil Nadu.`;
+
 export const metadata: Metadata = {
-  title: "Work",
-  description: `All shipped websites, storefronts, and software builds by ${site.name}.`,
+  title: "Work — E-Commerce, Fashion Brands & Business Apps",
+  description: workDescription,
   alternates: { canonical: "/work" },
   openGraph: {
     title: `Work — ${site.name}`,
-    description: `All shipped websites, storefronts, and software builds by ${site.name}.`,
+    description: workDescription,
     url: "/work",
   },
   twitter: {
     card: "summary_large_image",
     title: `Work — ${site.name}`,
-    description: `All shipped websites, storefronts, and software builds by ${site.name}.`,
+    description: workDescription,
   },
 };
 
