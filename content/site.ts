@@ -29,48 +29,24 @@ export const site = {
 
 export const nav = [
   { index: "01", label: "Work", href: "/#work" },
-  { index: "02", label: "Stack", href: "/#stack" },
-  { index: "03", label: "Blog", href: "/blog" },
-  { index: "04", label: "Contact", href: "/#contact" },
+  { index: "02", label: "Services", href: "/#services" },
+  { index: "03", label: "Stack", href: "/#stack" },
+  { index: "04", label: "Blog", href: "/blog" },
+  { index: "05", label: "Contact", href: "/#contact" },
 ];
 
 export const hero = {
+  kicker: "Freelance Full-Stack, Shopify & App Developer · Bangalore & Tamil Nadu",
   title: ["IDEA IN,", "PRODUCT", "OUT."],
-  lead: "Independent freelance full-stack developer building e-commerce and Shopify stores, fashion brand websites, business and branding sites, operations software, and mobile apps for businesses across Bangalore, Chennai, Coimbatore, and Tamil Nadu.",
+  lead: "I design and ship high-converting Shopify & e-commerce stores, fashion brand sites, business operations software, and mobile apps across Bangalore, Chennai, Coimbatore, and Tiruppur.",
+  primaryCta: { label: "Start a project", href: "#contact" },
   link: { label: "Selected work", href: "#work" },
+  proof: "16+ LIVE BUILDS · WEB, E-COMMERCE & APPS · REPLIES WITHIN 2 WORKING DAYS",
   image: {
     src: "https://ik.imagekit.io/codebyjerry/assets/Cinematic%20Nighttime%20Developer%20Workspace.webp",
     alt: "Code By Jerry at his desk, working across two monitors at night",
-    caption: "FIG. 01 — CODE BY JERRY, AT WORK · BANGALORE",
+    caption: "CODE BY JERRY, AT WORK · BANGALORE",
   },
-};
-
-export const manifesto = {
-  number: "03",
-  title: "Manifesto",
-  meta: "DESIGN · BUILD · SHIP",
-  headline: "SHIP WHAT HOLDS UP.",
-  copy: [
-    "Most projects do not fail at launch. They fail a year later, when a second feature arrives and nothing fits. The work is to build the second feature before it is asked for.",
-    "A storefront, a booking flow, an admin panel — each one is a set of decisions about structure. I make them once, write them down, and keep the whole stack legible from the first commit to the last migration.",
-  ],
-  items: [
-    {
-      number: "01",
-      title: "Interface.",
-      body: "Interfaces are the product. Component systems, responsive layouts and movement that reads on a phone in one hand — designed in the browser, not handed over as a picture.",
-    },
-    {
-      number: "02",
-      title: "Architecture.",
-      body: "APIs, data models and auth that survive the next feature. Node services, Laravel backends, typed contracts between them, and tests where the money moves.",
-    },
-    {
-      number: "03",
-      title: "Commerce.",
-      body: "Shopify themes, headless storefronts and WordPress builds. Merchandising, checkout and technical SEO treated as product decisions, not admin work.",
-    },
-  ],
 };
 
 export type Project = {
@@ -173,7 +149,7 @@ export const works = {
       image: {
         src: "/images/works/tilde.webp",
         alt: "Tilde womenswear storefront homepage with a full-width campaign image and product navigation",
-        caption: "FIG. 02 — TILDE, STOREFRONT HOMEPAGE",
+        caption: "TILDE, STOREFRONT HOMEPAGE",
       },
       href: "https://tildeonline.com/",
     },
@@ -195,7 +171,7 @@ export const works = {
       image: {
         src: "/images/works/mikazo.webp",
         alt: "Mikazo Watches storefront homepage featuring the Signature Collection and navigation",
-        caption: "FIG. 03 — MIKAZO WATCHES, STOREFRONT HOMEPAGE",
+        caption: "MIKAZO WATCHES, STOREFRONT HOMEPAGE",
       },
       href: "https://mikazo.in/",
     },
@@ -217,7 +193,7 @@ export const works = {
       image: {
         src: "/images/works/atha-constructions.webp",
         alt: "Atha Constructions homepage with build packages, project photography and a cost calculator",
-        caption: "FIG. 04 — ATHA CONSTRUCTIONS, HOMEPAGE",
+        caption: "ATHA CONSTRUCTIONS, HOMEPAGE",
       },
       href: "https://athaconstruction.in/",
     },
@@ -239,7 +215,7 @@ export const works = {
       image: {
         src: "/images/works/weblanks.webp",
         alt: "Weblanks streetwear storefront homepage featuring oversized acid-wash collection",
-        caption: "FIG. 05 — WEBLANKS, STOREFRONT HOMEPAGE",
+        caption: "WEBLANKS, STOREFRONT HOMEPAGE",
       },
       href: "https://weblanks.com/",
     },
@@ -386,13 +362,14 @@ export const works = {
 
 export const stack = {
   number: "04",
-  title: "Stack",
-  meta: "FRONTEND · BACKEND · COMMERCE",
+  title: "Engineering & Stack",
+  meta: "BUILD · ARCHITECTURE",
   headline: "EVERY LAYER, IN ONE PAIR OF HANDS.",
   copy: [
-    "No handoff between a front-end team and a back-end team. One person owns the schema, the API, the component library and the Lighthouse score.",
-    "That means fewer meetings and fewer surprises — and one person accountable when the checkout is slow on a mid-range Android phone.",
+    "Most projects do not fail at launch — they fail a year later, when a second feature arrives and nothing fits. I build the schema, API, storefront, and component library in one coherent stack so the second feature lands as cleanly as the first.",
+    "No handoff gaps between a front-end team and a back-end team: one person owns the Lighthouse score, the checkout reliability, and the production deployment.",
   ],
+  link: { label: "Discuss your stack", href: "#contact" },
   items: [
     {
       number: "01",
@@ -418,14 +395,14 @@ export const stack = {
   image: {
     src: "/images/hero.jpg",
     alt: "Matte black mechanical keyboard, leather notebook and ceramic cup on a desk",
-    caption: "FIG. 06 — STUDIO DESK, TOOLS AT WORK",
+    caption: "STUDIO DESK, TOOLS AT WORK",
   },
 };
 
 export const approach = {
   number: "05",
   title: "Approach",
-  meta: "PHILOSOPHY · METHOD",
+  meta: "BRIEF · SHIP",
   headline: "A practice of few dependencies and long attention.",
   copy: [
     "The method is reduction: one clear data model per product, as few moving parts as the brief allows, and as much time on the real content as the build needs.",
@@ -458,8 +435,16 @@ export const approach = {
   link: { label: "Start a project", href: "#contact" },
 };
 
-export const contact = {
+export const notes = {
   number: "06",
+  title: "Notes & Guides",
+  meta: "TECHNICAL SEO · E-COMMERCE",
+  headline: "WRITING ON WHAT ACTUALLY CONVERTS.",
+  lead: "Deep dives on Shopify speed, custom storefronts, engineering architecture, and technical SEO for growing Indian brands.",
+};
+
+export const contact = {
+  number: "07",
   title: "Contact",
   meta: "ENQUIRIES",
   headline: ["LET'S BUILD", "WHAT COMES", "NEXT."],
@@ -474,7 +459,7 @@ export const contact = {
 
 export const enquiry = {
   title: "Project brief",
-  meta: "06.1",
+  meta: "07.1",
   submit: "Send the brief",
   sending: "Sending",
   note: "Prefer email?",

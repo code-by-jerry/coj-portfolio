@@ -74,7 +74,6 @@ export function SiteHeader() {
             <nav className="header-nav mono" aria-label="Primary">
               {nav.map((item) => (
                 <Link key={item.href} className="nav-link" href={item.href}>
-                  <span className="nav-link__num">{item.index}</span>
                   <span>{item.label}</span>
                 </Link>
               ))}
@@ -126,7 +125,6 @@ export function SiteHeader() {
                 href={item.href}
                 onClick={() => closeMenu(false)}
               >
-                <span className="mono">{item.index}</span>
                 <span className="menu__label">{item.label}</span>
               </Link>
             ))}

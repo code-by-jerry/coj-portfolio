@@ -529,6 +529,23 @@ button {
   display: block;
 }
 
+.hero__title .hero__kicker {
+  margin-bottom: clamp(14px, 2vw, 22px);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 14px;
+}
+
 .hero__figure {
   grid-column: 8 / 13;
   grid-row: 1 / span 2;
@@ -892,6 +909,26 @@ button {
   gap: 20px 32px;
   padding-top: clamp(28px, 3.6vw, 44px);
   border-top: 1px solid var(--rule);
+}
+
+.works__more-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 14px;
+}
+
+.stack__foot {
+  margin-top: clamp(36px, 5vw, 64px);
+}
+
+.home-blog,
+.contact {
+  border-top: 1px solid var(--rule-soft);
+}
+
+.home-blog__more {
+  margin-top: clamp(36px, 4.5vw, 56px);
 }
 
 .work-page {

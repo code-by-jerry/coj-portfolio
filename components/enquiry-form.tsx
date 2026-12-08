@@ -1,13 +1,45 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { enquiry, site } from "@/content/site";
 
 type Status = "idle" | "sending" | "success" | "error";
 
+export const ENQUIRY_SERVICE_EVENT = "coj:select-service";
+
 export function EnquiryForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
+  const [selectedService, setSelectedService] = useState<string>(
+    enquiry.services[0],
+  );
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const paramService = params.get("service");
+    if (
+      paramService &&
+      (enquiry.services as readonly string[]).includes(paramService)
+    ) {
+      setSelectedService(paramService);
+    }
+
+    const onSelectService = (event: Event) => {
+      const detail = (event as CustomEvent<string>).detail;
+      if (
+        typeof detail === "string" &&
+        (enquiry.services as readonly string[]).includes(detail)
+      ) {
+        setStatus("idle");
+        setSelectedService(detail);
+      }
+    };
+
+    window.addEventListener(ENQUIRY_SERVICE_EVENT, onSelectService);
+    return () => {
+      window.removeEventListener(ENQUIRY_SERVICE_EVENT, onSelectService);
+    };
+  }, []);
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -38,6 +70,7 @@ export function EnquiryForm() {
       }
 
       form.reset();
+      setSelectedService(enquiry.services[0]);
       setStatus("success");
     } catch {
       setStatus("error");
@@ -93,7 +126,12 @@ export function EnquiryForm() {
 
         <label className="field">
           <span className="mono mono--sm field__label">{enquiry.fields.service}</span>
-          <select name="service" defaultValue={enquiry.services[0]} required>
+          <select
+            name="service"
+            value={selectedService}
+            onChange={(e) => setSelectedService(e.target.value)}
+            required
+          >
             {enquiry.services.map((service) => (
               <option key={service} value={service}>
                 {service}

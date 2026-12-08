@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import { SectionHead } from "@/components/section-head";
+import { ServiceBriefLink } from "@/components/service-brief-link";
 import "./services-section.css";
 
 /* ------------------------------------------------------------------ */
@@ -227,6 +229,7 @@ interface Service {
   index: string;
   title: string;
   copy: string;
+  enquiryService: string;
   icon: ReactNode;
 }
 
@@ -235,48 +238,56 @@ const services: Service[] = [
     index: "01",
     title: "Web development",
     copy: "Fast, accessible websites and web apps built in Next.js and React, with clean architecture, typed code and pages that stay quick as they grow.",
+    enquiryService: "Custom web app",
     icon: <WebIcon />,
   },
   {
     index: "02",
     title: "Mobile apps",
     copy: "Cross-platform apps for iOS and Android with React Native, sharing one codebase and API so releases stay quick and the experience feels native.",
+    enquiryService: "Mobile app",
     icon: <MobileIcon />,
   },
   {
     index: "03",
     title: "AI",
     copy: "Practical AI features woven into real workflows: assistants, search, content and document tools, built on solid APIs with guardrails and sensible costs.",
+    enquiryService: "SaaS product",
     icon: <AiIcon />,
   },
   {
     index: "04",
     title: "Shopify & e-commerce",
     copy: "Shopify themes, headless storefronts and custom stores designed around conversion, with clear catalogue structure, speed and clean migrations from older platforms.",
+    enquiryService: "Shopify or e-commerce store",
     icon: <CommerceIcon />,
   },
   {
     index: "05",
     title: "Web operations",
     copy: "Hosting, deployments, monitoring and backups handled for you, so the site stays fast, secure and online without anyone needing to think about it.",
+    enquiryService: "SEO & performance",
     icon: <OpsIcon />,
   },
   {
     index: "06",
     title: "Payments",
     copy: "Stripe and Razorpay checkout, subscriptions, refunds and webhooks wired in carefully, so every payment is reconciled and nothing gets lost between systems.",
+    enquiryService: "Shopify or e-commerce store",
     icon: <PaymentsIcon />,
   },
   {
     index: "07",
     title: "Logistics",
     copy: "Shipping rates, courier integrations, order tracking and inventory sync connected to the storefront, so fulfilment runs without manual copy and paste.",
+    enquiryService: "Custom web app",
     icon: <LogisticsIcon />,
   },
   {
     index: "08",
     title: "Automation",
     copy: "Queues, webhooks and scheduled jobs that replace repetitive manual work: order syncing, notifications, reports and data cleanup running in the background.",
+    enquiryService: "Custom web app",
     icon: <AutomationIcon />,
   },
 ];
@@ -288,12 +299,13 @@ export default function ServicesSection() {
   return (
     <section
       id="services"
-      className="section services"
+      className="section theme-dark services"
       aria-labelledby="services-title"
     >
       <div className="shell">
+        <SectionHead number="03" title="Services" meta="08 DISCIPLINES" />
+
         <header className="services__head">
-          <p className="services__eyebrow">Services — 08 disciplines</p>
           <h2 id="services-title" className="services__title">
             One pair of hands, eight disciplines.
           </h2>
@@ -311,10 +323,22 @@ export default function ServicesSection() {
                 <span className="services__index">{s.index}</span>
                 <h3 className="services__name">{s.title}</h3>
                 <p className="services__copy">{s.copy}</p>
+                <ServiceBriefLink service={s.enquiryService}>
+                  Discuss this <span aria-hidden="true">→</span>
+                </ServiceBriefLink>
               </div>
             </li>
           ))}
         </ol>
+
+        <div className="services__foot">
+          <p className="mono mono--sm muted">
+            Need a storefront, web platform, or mobile build scoped cleanly?
+          </p>
+          <a className="btn btn--solid" href="#contact">
+            Start a project <span aria-hidden="true">→</span>
+          </a>
+        </div>
       </div>
     </section>
   );

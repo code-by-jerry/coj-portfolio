@@ -275,7 +275,7 @@ export default function SystemDiagram() {
         </svg>
       </div>
 
-      <figcaption>FIG. 06 — SYSTEM DIAGRAM, COMMERCE BUILD</figcaption>
+      <figcaption>SYSTEM DIAGRAM, COMMERCE BUILD</figcaption>
     </figure>
   );
 }
