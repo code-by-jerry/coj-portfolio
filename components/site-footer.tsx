@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { seoPageList } from "@/content/seo-pages";
 import { footer, nav, site } from "@/content/site";
 
 export function SiteFooter() {
@@ -22,6 +23,23 @@ export function SiteFooter() {
                   </Link>
                 </li>
               ))}
+            </ul>
+          </div>
+
+          <div className="footer__col footer__col--services">
+            <h3 className="mono mono--sm">Capabilities</h3>
+            <ul className="footer__list mono">
+              {seoPageList.map((page) => (
+                <li key={page.slug}>
+                  <Link href={`/${page.slug}`}>{page.navLabel}</Link>
+                </li>
+              ))}
+              <li>
+                <Link href="/case-studies">Case Studies</Link>
+              </li>
+              <li>
+                <Link href="/work">All Works</Link>
+              </li>
             </ul>
           </div>
 
