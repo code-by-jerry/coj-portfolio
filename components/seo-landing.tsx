@@ -166,8 +166,33 @@ export function SeoLandingPage({ data }: { data: SeoLandingData }) {
               <div className="work-archive__grid seo-related-grid">
                 {relatedWorks.map((item) => (
                   <article className="work-archive__card" key={item.title}>
-                    <div className="plate work-archive__plate">
-                      <img src={item.image.src} alt={item.image.alt} loading="lazy" />
+                    <div
+                      className={`plate work-archive__plate${
+                        "fit" in item.image && item.image.fit === "contain"
+                          ? " work-archive__plate--contain"
+                          : ""
+                      }${
+                        "plateTheme" in item.image &&
+                        item.image.plateTheme === "dark"
+                          ? " work-archive__plate--dark"
+                          : ""
+                      }${!item.image.src ? " work-archive__plate--text" : ""}`}
+                    >
+                      {item.image.src ? (
+                        <img src={item.image.src} alt={item.image.alt} loading="lazy" />
+                      ) : (
+                        <div className="work-archive__plate-label">
+                          <span className="mono mono--sm muted">
+                            {"badge" in item.image &&
+                            typeof item.image.badge === "string"
+                              ? item.image.badge
+                              : item.category}
+                          </span>
+                          <span className="work-archive__plate-title">
+                            {item.title.replace(/\.$/, "")}
+                          </span>
+                        </div>
+                      )}
                     </div>
                     <div className="work-archive__meta">
                       <div>
@@ -215,7 +240,7 @@ export function SeoLandingPage({ data }: { data: SeoLandingData }) {
               <p className="mono mono--sm muted">{data.ctaNote}</p>
               <div className="works__more-actions">
                 <Link className="btn btn--outline" href="/work">
-                  All 16 works <span aria-hidden="true">→</span>
+                  All 22 works <span aria-hidden="true">→</span>
                 </Link>
                 <Link
                   className="btn btn--solid"

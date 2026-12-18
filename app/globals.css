@@ -1006,6 +1006,33 @@ button {
   background: #f1efe9;
 }
 
+.work-archive__plate--dark {
+  background: #111315;
+}
+
+.work-archive__plate--text {
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: var(--band);
+  text-align: center;
+}
+
+.work-archive__plate-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.work-archive__plate-title {
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(1.125rem, 1.8vw, 1.45rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
 .work-archive__plate--contain img {
   object-fit: contain;
   padding: 20%;

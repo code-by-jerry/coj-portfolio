@@ -158,8 +158,10 @@ export const seoPages: Record<SeoLandingData["slug"], SeoLandingData> = {
       },
     ],
     relatedWorkTitles: [
-      "AARAN BILLING",
+      "CODEXSUN",
       "JIPPYMART",
+      "JIPPYMART ADMIN",
+      "TABBASSAM",
       "AREA24ONE",
       "ATHA CONSTRUCTIONS.",
     ],
@@ -235,10 +237,14 @@ export const seoPages: Record<SeoLandingData["slug"], SeoLandingData> = {
     ],
     relatedWorkTitles: [
       "ATHA CONSTRUCTIONS.",
+      "TECHBUDS",
+      "DESTRO SOLUTIONS",
       "NESTHETIX DESIGNS",
       "AREA24REALTY",
       "LOTUS INTERNATIONAL",
       "WEPIX SOURCING",
+      "VALUE TEXTILES",
+      "NIMBLE HOLIDAYS",
     ],
     faqs: [
       {

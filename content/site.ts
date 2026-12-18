@@ -41,7 +41,7 @@ export const hero = {
   lead: "I design and ship high-converting Shopify & e-commerce stores, fashion brand sites, business operations software, and mobile apps across Bangalore, Chennai, Coimbatore, and Tiruppur.",
   primaryCta: { label: "Start a project", href: "#contact" },
   link: { label: "Selected work", href: "#work" },
-  proof: "16+ LIVE BUILDS · WEB, E-COMMERCE & APPS · REPLIES WITHIN 2 WORKING DAYS",
+  proof: "22 LIVE BUILDS · WEB, E-COMMERCE & APPS · REPLIES WITHIN 2 WORKING DAYS",
   image: {
     src: "https://ik.imagekit.io/codebyjerry/assets/Cinematic%20Nighttime%20Developer%20Workspace.webp",
     alt: "Code By Jerry at his desk, working across two monitors at night",
@@ -69,7 +69,13 @@ export type ArchiveWork = {
   category: string;
   year: string;
   href?: string;
-  image: { src: string; alt: string; fit?: "cover" | "contain" };
+  image: {
+    src: string;
+    alt: string;
+    fit?: "cover" | "contain";
+    plateTheme?: "light" | "dark";
+    badge?: string;
+  };
 };
 
 export type BrandLogo = {
@@ -81,7 +87,7 @@ export type BrandLogo = {
 export const works = {
   number: "02",
   title: "Selected works",
-  meta: "01 — 16",
+  meta: "01 — 22",
   brandsNote: "Brands & businesses shipped for",
   brands: [
     {
@@ -110,9 +116,9 @@ export const works = {
       href: "https://onlybambuu.in/",
     },
     {
-      name: "Sri Shanmuga Silks",
-      src: "https://ik.imagekit.io/codebyjerry/assets/SSS-Logo.webp?updatedAt=1794587776026",
-      href: "https://srishanmugasilks.com/",
+      name: "Baybee",
+      src: "https://ik.imagekit.io/codebyjerry/contibutions%20-%20logo/Baybee_logo.svg?updatedAt=1779037891024",
+      href: "https://baybee.co.in/",
     },
     {
       name: "Lotus International",
@@ -222,7 +228,7 @@ export const works = {
   ] satisfies Project[],
   archive: {
     title: "Work archive",
-    meta: "05 — 16",
+    meta: "05 — 22",
     note: "More live builds — brand storefronts, commerce and internal systems.",
     items: [
       {
@@ -230,14 +236,25 @@ export const works = {
         title: "JIPPYMART",
         category: "Food & Grocery",
         year: "2025",
-        href: "https://jippymart.in/mart/",
+        href: "https://jippymart.wasmer.app/",
         image: {
-          src: "/images/works/jippymart.webp",
+          src: "https://ik.imagekit.io/codebyjerry/assets/jippymart_home.png",
           alt: "JippyMart online mart homepage with a search bar, category tiles and daily offers",
         },
       },
       {
         number: "06",
+        title: "JIPPYMART ADMIN",
+        category: "Commerce Operations",
+        year: "2025",
+        href: "https://jippymartadmin.wasmer.app/",
+        image: {
+          src: "https://ik.imagekit.io/codebyjerry/assets/Jippymart_admin.png",
+          alt: "JippyMart Admin operations console dashboard",
+        },
+      },
+      {
+        number: "07",
         title: "AREA24ONE",
         category: "Property Services",
         year: "2025",
@@ -248,7 +265,7 @@ export const works = {
         },
       },
       {
-        number: "07",
+        number: "08",
         title: "ONLYBAMBUU",
         category: "Knitwear Brand",
         year: "2025",
@@ -259,7 +276,7 @@ export const works = {
         },
       },
       {
-        number: "08",
+        number: "09",
         title: "FITOBEE",
         category: "Men's Fashion",
         year: "2025",
@@ -270,7 +287,7 @@ export const works = {
         },
       },
       {
-        number: "09",
+        number: "10",
         title: "SRISHANMUGASILKS",
         category: "Saree Brand",
         year: "2025",
@@ -281,7 +298,7 @@ export const works = {
         },
       },
       {
-        number: "10",
+        number: "11",
         title: "LOTUS INTERNATIONAL",
         category: "Apparel Website",
         year: "2025",
@@ -292,7 +309,7 @@ export const works = {
         },
       },
       {
-        number: "11",
+        number: "12",
         title: "WEPIX SOURCING",
         category: "Apparel Website",
         year: "2025",
@@ -303,7 +320,7 @@ export const works = {
         },
       },
       {
-        number: "12",
+        number: "13",
         title: "KRISHNA HOSIERYS",
         category: "Knitwear Website",
         year: "2025",
@@ -314,7 +331,7 @@ export const works = {
         },
       },
       {
-        number: "13",
+        number: "14",
         title: "BAYBEE",
         category: "Commerce",
         year: "2024",
@@ -325,7 +342,7 @@ export const works = {
         },
       },
       {
-        number: "14",
+        number: "15",
         title: "NESTHETIX DESIGNS",
         category: "Interior Design",
         year: "2025",
@@ -336,24 +353,80 @@ export const works = {
         },
       },
       {
-        number: "15",
+        number: "16",
         title: "AREA24REALTY",
         category: "Real Estate",
         year: "2025",
+        href: "https://area24realty.wasmer.app/",
         image: {
           src: "/images/works/area24realty.webp",
           alt: "Area24Realty luxury property advisory homepage",
         },
       },
       {
-        number: "16",
-        title: "AARAN BILLING",
+        number: "17",
+        title: "CODEXSUN",
         category: "Operations",
         year: "2024",
+        href: "https://codexsun.wasmer.app/",
         image: {
-          src: "/images/works/aaran-billing-logo.png",
-          alt: "Aaran Billing logo",
-          fit: "contain",
+          src: "https://ik.imagekit.io/codebyjerry/assets/codexsun.png",
+          alt: "Codexsun billing and operations software interface",
+        },
+      },
+      {
+        number: "18",
+        title: "TECHBUDS",
+        category: "Digital Solutions",
+        year: "2025",
+        href: "https://techbuds.wasmer.app/",
+        image: {
+          src: "https://ik.imagekit.io/codebyjerry/assets/techbuds.png",
+          alt: "Techbuds digital solutions website homepage",
+        },
+      },
+      {
+        number: "19",
+        title: "TABBASSAM",
+        category: "Smart Ledger Web App",
+        year: "2025",
+        href: "https://tabbassam.wasmer.app/",
+        image: {
+          src: "https://ik.imagekit.io/codebyjerry/assets/tabbassam.png",
+          alt: "Tabbassam smart ledger web application",
+        },
+      },
+      {
+        number: "20",
+        title: "DESTRO SOLUTIONS",
+        category: "SDV Website",
+        year: "2025",
+        href: "https://destro-solutions.wasmer.app/",
+        image: {
+          src: "https://ik.imagekit.io/codebyjerry/assets/destrosolution_home.png",
+          alt: "Destro Solutions SDV website homepage",
+        },
+      },
+      {
+        number: "21",
+        title: "VALUE TEXTILES",
+        category: "Garments Export",
+        year: "2025",
+        href: "https://valuetextile.vercel.app/",
+        image: {
+          src: "https://ik.imagekit.io/codebyjerry/assets/valuetextiles.png?updatedAt=1797560606393",
+          alt: "Value Textiles garments export website homepage",
+        },
+      },
+      {
+        number: "22",
+        title: "NIMBLE HOLIDAYS",
+        category: "Travel & Holidays",
+        year: "2025",
+        href: "https://nimble-holidays.vercel.app/",
+        image: {
+          src: "https://ik.imagekit.io/codebyjerry/assets/nimble_holidays.png",
+          alt: "Nimble Holidays travel website homepage",
         },
       },
     ] satisfies ArchiveWork[],

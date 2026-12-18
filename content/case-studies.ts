@@ -179,17 +179,18 @@ export const caseStudies: CaseStudyTemplate[] = [
     },
   },
   {
-    slug: "aaran-billing",
+    slug: "codexsun",
     number: "05",
-    title: "AARAN BILLING.",
+    title: "CODEXSUN.",
     domain: "Business Operations",
     year: "2024",
+    liveUrl: "https://codexsun.wasmer.app/",
     summary:
       "Custom billing and business operations system built to streamline invoicing, daily transactions, and operational reporting without spreadsheet friction.",
     heroImage: {
-      src: "/images/works/aaran-billing-logo.png",
-      alt: "Aaran Billing operations software mark",
-      caption: "AARAN BILLING — OPERATIONS SYSTEM",
+      src: "https://ik.imagekit.io/codebyjerry/assets/codexsun.png",
+      alt: "Codexsun billing and operations software interface",
+      caption: "CODEXSUN — OPERATIONS SYSTEM",
     },
     facts: [
       { label: "Category", value: "Operations" },
@@ -199,7 +200,7 @@ export const caseStudies: CaseStudyTemplate[] = [
     ],
     templateSections: {
       problemPrompt:
-        "[Case Study Context Pending] Describe the manual billing/inventory pain points Aaran Billing replaced.",
+        "[Case Study Context Pending] Describe the manual billing/inventory pain points Codexsun replaced.",
       builtHighlights: [
         "Structured invoicing and customer ledger workflows",
         "Role-based operational views and reporting",
@@ -213,7 +214,7 @@ export const caseStudies: CaseStudyTemplate[] = [
       quotePlaceholder:
         "[Optional Client Quote — Add 1–2 sentences from the operations team]",
       secondaryImageHint:
-        "Add a billing dashboard or invoice screen capture for Aaran Billing (1200×675 WebP).",
+        "Add a billing dashboard or invoice screen capture for Codexsun (1200×675 WebP).",
     },
   },
 ];

@@ -35,14 +35,27 @@ export function WorkArchive({
                 <div
                   className={`plate work-archive__plate${
                     item.image.fit === "contain" ? " work-archive__plate--contain" : ""
-                  }`}
+                  }${
+                    item.image.plateTheme === "dark" ? " work-archive__plate--dark" : ""
+                  }${!item.image.src ? " work-archive__plate--text" : ""}`}
                 >
-                  <Image
-                    src={item.image.src}
-                    alt={item.image.alt}
-                    fill
-                    sizes="(max-width: 560px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  />
+                  {item.image.src ? (
+                    <Image
+                      src={item.image.src}
+                      alt={item.image.alt}
+                      fill
+                      sizes="(max-width: 560px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    />
+                  ) : (
+                    <div className="work-archive__plate-label">
+                      <span className="mono mono--sm muted">
+                        {item.image.badge || item.category}
+                      </span>
+                      <span className="work-archive__plate-title">
+                        {item.title}
+                      </span>
+                    </div>
+                  )}
                 </div>
 
                 <div className="work-archive__top">
