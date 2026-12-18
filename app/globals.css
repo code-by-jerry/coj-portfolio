@@ -85,7 +85,8 @@ html.modal-open {
   overflow: hidden;
 }
 
-html.menu-open .floating-enquiry {
+html.menu-open .floating-enquiry,
+html.menu-open .floating-whatsapp {
   opacity: 0;
   pointer-events: none;
 }
@@ -1785,7 +1786,7 @@ button {
 }
 
 /* ------------------------------------------------------------------ *
- * Floating enquiry tab & modal
+ * Floating right-middle Hire me tab, bottom-right WhatsApp & modal
  * ------------------------------------------------------------------ */
 
 .floating-enquiry {
@@ -1803,9 +1804,33 @@ button {
   font-size: 0.75rem;
   letter-spacing: 0.14em;
   line-height: 1;
+  cursor: pointer;
 }
 
-.floating-enquiry:focus-visible {
+.floating-whatsapp {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.floating-whatsapp__icon {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+  display: block;
+}
+
+.floating-enquiry:focus-visible,
+.floating-whatsapp:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
@@ -1814,6 +1839,12 @@ button {
   .floating-enquiry:hover {
     background: var(--surface);
     color: var(--ink);
+  }
+
+  .floating-whatsapp:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
   }
 }
 
@@ -1875,8 +1906,21 @@ button {
 
 @media (max-width: 560px) {
   .floating-enquiry {
-    padding: 14px 8px;
+    padding: 12px 7px;
     font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+  }
+
+  .floating-whatsapp {
+    right: 12px;
+    bottom: 12px;
+    width: 36px;
+    height: 36px;
+  }
+
+  .floating-whatsapp__icon {
+    width: 16px;
+    height: 16px;
   }
 }
 
@@ -3046,6 +3090,7 @@ button {
   }
 
   .floating-enquiry,
+  .floating-whatsapp,
   .enquiry-modal__close {
     transition:
       background-color 0.25s ease,

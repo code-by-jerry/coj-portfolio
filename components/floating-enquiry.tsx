@@ -2,7 +2,9 @@
 
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { EnquiryForm } from "@/components/enquiry-form";
+import { siWhatsapp } from "simple-icons";
+import { ENQUIRY_SERVICE_EVENT, EnquiryForm } from "@/components/enquiry-form";
+import { site } from "@/content/site";
 
 export function FloatingEnquiry() {
   const pathname = usePathname();
@@ -72,10 +74,35 @@ export function FloatingEnquiry() {
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls="enquiry-modal"
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          setOpen(true);
+          requestAnimationFrame(() => {
+            window.dispatchEvent(
+              new CustomEvent(ENQUIRY_SERVICE_EVENT, { detail: "Hire me" }),
+            );
+          });
+        }}
       >
-        Enquire
+        Hire me
       </button>
+
+      <a
+        href={site.whatsapp}
+        target="_blank"
+        rel="noreferrer"
+        className="floating-whatsapp"
+        aria-label="Chat on WhatsApp"
+        title="Chat on WhatsApp"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          focusable="false"
+          className="floating-whatsapp__icon"
+        >
+          <path d={siWhatsapp.path} />
+        </svg>
+      </a>
 
       {open ? (
         <div
@@ -96,7 +123,7 @@ export function FloatingEnquiry() {
               <div>
                 <p className="mono mono--sm muted">Quick brief</p>
                 <h2 id="enquiry-modal-title" className="enquiry-modal__title">
-                  Start a project
+                  Hire me / Start a project
                 </h2>
               </div>
 

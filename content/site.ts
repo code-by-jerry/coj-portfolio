@@ -7,8 +7,8 @@ export const site = {
   name: "Code By Jerry",
   role: "Freelance Full-Stack Developer",
   email: "hello@codebyjerry.online",
-  phone: "+91 70929236243",
-  whatsapp: "https://wa.me/9170929236243",
+  phone: "+91 7092936243",
+  whatsapp: "https://wa.me/917092936243",
   github: "https://github.com/code-by-jerry",
   linkedin: "https://www.linkedin.com/in/code-by-jerry/",
   domain: "codebyjerry.online",
@@ -587,6 +587,7 @@ export const enquiry = {
     brief: "The brief",
   },
   services: [
+    "Hire me",
     "Brand or business website",
     "Shopify or e-commerce store",
     "SaaS product",

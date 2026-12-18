@@ -42,6 +42,6 @@ For `tilde`, `mikazo-watches`, `atha-constructions`, `weblanks`, and `codexsun`:
 ### C. Analytics, Search Console & Pre-Launch Checks
 - [ ] **Google Search Console verification token** (for `verification.google` in `app/layout.tsx`) + submit `https://codebyjerry.online/sitemap.xml`.
 - [ ] **Analytics ID** (GA4 `G-...` or Plausible/Umami, if you want tracking wired in).
-- [ ] **Phone number verification:** Confirm whether `+91 70929236243` (11 digits after `+91` in `content/site.ts`) is intentional or has an extra digit.
+- [x] **Phone number verification:** Verified and updated to `+91 7092936243` (`https://wa.me/917092936243`) in `content/site.ts`.
 - [ ] **SplitForms live test:** Submit one test enquiry on the live site and verify it lands in `hello@codebyjerry.online`.
 - [ ] **Firestore Rules Deploy:** Run `npx firebase-tools login` and `npx firebase-tools deploy --only firestore:rules` if not yet published to `code-by-jerry`.
