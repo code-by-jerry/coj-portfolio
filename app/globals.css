@@ -788,6 +788,11 @@ button {
   opacity: 0.9;
 }
 
+.brand-proof__img--lg {
+  max-width: min(210px, 100%);
+  max-height: 82px;
+}
+
 .brand-proof__link:hover .brand-proof__img,
 .brand-proof__link:focus-visible .brand-proof__img {
   transform: scale(1.03);
@@ -1055,8 +1060,103 @@ button {
 }
 
 .work-archive__meta {
-  margin-top: 6px;
   color: var(--muted);
+}
+
+.work-archive__foot {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.work-archive__stacks {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.work-archive__stack-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--rule-soft);
+  color: var(--muted);
+}
+
+.work-archive__stack-icon {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+  display: block;
+}
+
+.work-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: clamp(24px, 3.2vw, 36px);
+}
+
+.work-filter-icons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.work-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  border: 1px solid var(--rule);
+  color: var(--muted);
+  background: transparent;
+  cursor: pointer;
+}
+
+.work-filter-btn--all {
+  padding-inline: 14px;
+}
+
+.work-filter-btn--icon {
+  width: 36px;
+  padding: 0;
+}
+
+.work-filter-icon {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+  display: block;
+}
+
+.work-filter-btn.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+@media (hover: hover) {
+  .work-filter-btn:hover {
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+
+  .work-filter-btn.is-active:hover {
+    color: var(--paper);
+  }
+
+  .work-archive__card:hover .work-archive__stack-badge {
+    color: var(--ink);
+    border-color: var(--rule);
+  }
 }
 
 .work-archive__card[href]:hover .work-archive__action {

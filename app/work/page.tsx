@@ -31,6 +31,7 @@ const featuredAsArchive: ArchiveWork[] = works.projects.map((project) => ({
   category: project.facts.find((fact) => fact.label === "Category")?.value ?? project.domain,
   year: project.facts.find((fact) => fact.label === "Year")?.value ?? "",
   href: project.href,
+  stack: project.stack,
   image: {
     src: project.image.src,
     alt: project.image.alt,
@@ -59,6 +60,7 @@ export default function WorkPage() {
 
           <WorkArchive
             showHead={false}
+            enableFilter
             archive={{
               ...works.archive,
               meta: works.meta,

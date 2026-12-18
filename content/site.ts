@@ -28,7 +28,7 @@ export const site = {
 };
 
 export const nav = [
-  { index: "01", label: "Work", href: "/#work" },
+  { index: "01", label: "Work", href: "/work" },
   { index: "02", label: "Services", href: "/#services" },
   { index: "03", label: "Stack", href: "/#stack" },
   { index: "04", label: "Blog", href: "/blog" },
@@ -41,7 +41,7 @@ export const hero = {
   lead: "I design and ship high-converting Shopify & e-commerce stores, fashion brand sites, business operations software, and mobile apps across Bangalore, Chennai, Coimbatore, and Tiruppur.",
   primaryCta: { label: "Start a project", href: "#contact" },
   link: { label: "Selected work", href: "#work" },
-  proof: "22 LIVE BUILDS · WEB, E-COMMERCE & APPS · REPLIES WITHIN 2 WORKING DAYS",
+  proof: "23 LIVE BUILDS · WEB, E-COMMERCE & APPS · REPLIES WITHIN 2 WORKING DAYS",
   image: {
     src: "https://ik.imagekit.io/codebyjerry/assets/Cinematic%20Nighttime%20Developer%20Workspace.webp",
     alt: "Code By Jerry at his desk, working across two monitors at night",
@@ -49,12 +49,15 @@ export const hero = {
   },
 };
 
+export type StackKey = "shopify" | "react" | "laravel" | "nextjs" | "wordpress";
+
 export type Project = {
   number: string;
   index: string;
   domain: string;
   title: string;
   summary: string;
+  stack: StackKey[];
   facts: { label: string; value: string }[];
   theme: "light" | "dark" | "stone";
   layout: "wide" | "portrait";
@@ -69,6 +72,7 @@ export type ArchiveWork = {
   category: string;
   year: string;
   href?: string;
+  stack: StackKey[];
   image: {
     src: string;
     alt: string;
@@ -82,12 +86,13 @@ export type BrandLogo = {
   name: string;
   src: string;
   href: string;
+  large?: boolean;
 };
 
 export const works = {
   number: "02",
   title: "Selected works",
-  meta: "01 — 22",
+  meta: "01 — 23",
   brandsNote: "Brands & businesses shipped for",
   brands: [
     {
@@ -111,9 +116,10 @@ export const works = {
       href: "https://fitobee.com/",
     },
     {
-      name: "onlybambuu",
-      src: "https://ik.imagekit.io/codebyjerry/assets/only%20bambuu%20logo.webp?updatedAt=1794589412874",
-      href: "https://onlybambuu.in/",
+      name: "Teebuy Clothing",
+      src: "/images/brands/teebuy-logo.png",
+      href: "https://www.teebuyclothing.com/",
+      large: true,
     },
     {
       name: "Baybee",
@@ -134,6 +140,7 @@ export const works = {
       name: "Krishna Hosierys",
       src: "https://ik.imagekit.io/codebyjerry/assets/KH_Logo.webp?updatedAt=1794589296134",
       href: "https://www.krishnahosierys.com/",
+      large: true,
     },
   ] satisfies BrandLogo[],
   projects: [
@@ -142,6 +149,7 @@ export const works = {
       index: "01 / 16",
       domain: "Fashion & Commerce",
       title: "TILDE.",
+      stack: ["shopify"],
       summary:
         "A womenswear storefront built around campaign imagery — collection browsing, size selection on the product page, wishlist and a cart that stays out of the way of the clothes.",
       facts: [
@@ -164,6 +172,7 @@ export const works = {
       index: "02 / 16",
       domain: "Watches & Accessories",
       title: "MIKAZO WATCHES.",
+      stack: ["shopify"],
       summary:
         "A luxury watch and accessories storefront — curated Signature Series hero, mens and womens collections, bracelet stacks, wishlist and quick cart flows.",
       facts: [
@@ -186,6 +195,7 @@ export const works = {
       index: "03 / 16",
       domain: "Construction",
       title: "ATHA CONSTRUCTIONS.",
+      stack: ["react", "laravel"],
       summary:
         "A construction company's site with build packages, completed projects and a cost calculator that turns a plot size into an estimate before the first call.",
       facts: [
@@ -208,6 +218,7 @@ export const works = {
       index: "04 / 16",
       domain: "Men's Streetwear",
       title: "WEBLANKS.",
+      stack: ["shopify"],
       summary:
         "An oversized streetwear and acid-wash essentials storefront — editorial campaign layout, collection filtering, wishlist and fast mobile checkout.",
       facts: [
@@ -228,7 +239,7 @@ export const works = {
   ] satisfies Project[],
   archive: {
     title: "Work archive",
-    meta: "05 — 22",
+    meta: "05 — 23",
     note: "More live builds — brand storefronts, commerce and internal systems.",
     items: [
       {
@@ -237,6 +248,7 @@ export const works = {
         category: "Food & Grocery",
         year: "2025",
         href: "https://jippymart.wasmer.app/",
+        stack: ["laravel"],
         image: {
           src: "https://ik.imagekit.io/codebyjerry/assets/jippymart_home.png",
           alt: "JippyMart online mart homepage with a search bar, category tiles and daily offers",
@@ -248,6 +260,7 @@ export const works = {
         category: "Commerce Operations",
         year: "2025",
         href: "https://jippymartadmin.wasmer.app/",
+        stack: ["laravel"],
         image: {
           src: "https://ik.imagekit.io/codebyjerry/assets/Jippymart_admin.png",
           alt: "JippyMart Admin operations console dashboard",
@@ -259,6 +272,7 @@ export const works = {
         category: "Property Services",
         year: "2025",
         href: "https://area24one.com/",
+        stack: ["laravel"],
         image: {
           src: "/images/works/area24one.webp",
           alt: "Area24One platform homepage listing construction, interiors and real estate services",
@@ -270,6 +284,7 @@ export const works = {
         category: "Knitwear Brand",
         year: "2025",
         href: "https://onlybambuu.in/",
+        stack: ["shopify"],
         image: {
           src: "/images/works/onlybambuu.webp",
           alt: "onlybambuu knitwear storefront with a campaign hero of kids' socks",
@@ -281,6 +296,7 @@ export const works = {
         category: "Men's Fashion",
         year: "2025",
         href: "https://fitobee.com/",
+        stack: ["shopify"],
         image: {
           src: "/images/works/fitobee.webp",
           alt: "Fitobee menswear storefront homepage",
@@ -292,6 +308,7 @@ export const works = {
         category: "Saree Brand",
         year: "2025",
         href: "https://srishanmugasilks.com/",
+        stack: ["shopify"],
         image: {
           src: "/images/works/srishanmugasilks.webp",
           alt: "Sri Shanmuga Silks Diwali sale storefront",
@@ -303,6 +320,7 @@ export const works = {
         category: "Apparel Website",
         year: "2025",
         href: "https://lotusinternationaltextiles.com/",
+        stack: ["nextjs"],
         image: {
           src: "/images/works/lotus-international.webp",
           alt: "Lotus International apparel website homepage",
@@ -314,6 +332,7 @@ export const works = {
         category: "Apparel Website",
         year: "2025",
         href: "https://wepixsourcing.com/",
+        stack: ["wordpress"],
         image: {
           src: "/images/works/wepix-sourcing.webp",
           alt: "Wepix Sourcing apparel sourcing website homepage",
@@ -325,6 +344,7 @@ export const works = {
         category: "Knitwear Website",
         year: "2025",
         href: "https://www.krishnahosierys.com/",
+        stack: ["nextjs"],
         image: {
           src: "/images/works/krishna-hosierys.webp",
           alt: "Krishna Hosierys knitwear website homepage",
@@ -336,6 +356,7 @@ export const works = {
         category: "Commerce",
         year: "2024",
         href: "https://baybee.co.in/",
+        stack: ["shopify"],
         image: {
           src: "/images/works/baybee.webp",
           alt: "Baybee baby products online store homepage",
@@ -347,6 +368,7 @@ export const works = {
         category: "Interior Design",
         year: "2025",
         href: "https://nesthetixdesigns.com/",
+        stack: ["react", "laravel"],
         image: {
           src: "/images/works/nesthetix-designs.webp",
           alt: "Nesthetix Designs interior design website homepage",
@@ -358,6 +380,7 @@ export const works = {
         category: "Real Estate",
         year: "2025",
         href: "https://area24realty.wasmer.app/",
+        stack: ["react", "laravel"],
         image: {
           src: "/images/works/area24realty.webp",
           alt: "Area24Realty luxury property advisory homepage",
@@ -369,6 +392,7 @@ export const works = {
         category: "Operations",
         year: "2024",
         href: "https://codexsun.wasmer.app/",
+        stack: ["laravel"],
         image: {
           src: "https://ik.imagekit.io/codebyjerry/assets/codexsun.png",
           alt: "Codexsun billing and operations software interface",
@@ -380,6 +404,7 @@ export const works = {
         category: "Digital Solutions",
         year: "2025",
         href: "https://techbuds.wasmer.app/",
+        stack: ["react", "laravel"],
         image: {
           src: "https://ik.imagekit.io/codebyjerry/assets/techbuds.png",
           alt: "Techbuds digital solutions website homepage",
@@ -391,6 +416,7 @@ export const works = {
         category: "Smart Ledger Web App",
         year: "2025",
         href: "https://tabbassam.wasmer.app/",
+        stack: ["laravel"],
         image: {
           src: "https://ik.imagekit.io/codebyjerry/assets/tabbassam.png",
           alt: "Tabbassam smart ledger web application",
@@ -402,6 +428,7 @@ export const works = {
         category: "SDV Website",
         year: "2025",
         href: "https://destro-solutions.wasmer.app/",
+        stack: ["laravel"],
         image: {
           src: "https://ik.imagekit.io/codebyjerry/assets/destrosolution_home.png",
           alt: "Destro Solutions SDV website homepage",
@@ -413,6 +440,7 @@ export const works = {
         category: "Garments Export",
         year: "2025",
         href: "https://valuetextile.vercel.app/",
+        stack: ["nextjs"],
         image: {
           src: "https://ik.imagekit.io/codebyjerry/assets/valuetextiles.png?updatedAt=1797560606393",
           alt: "Value Textiles garments export website homepage",
@@ -424,9 +452,22 @@ export const works = {
         category: "Travel & Holidays",
         year: "2025",
         href: "https://nimble-holidays.vercel.app/",
+        stack: ["nextjs"],
         image: {
           src: "https://ik.imagekit.io/codebyjerry/assets/nimble_holidays.png",
           alt: "Nimble Holidays travel website homepage",
+        },
+      },
+      {
+        number: "23",
+        title: "TEEBUY CLOTHING",
+        category: "Apparel & D2C",
+        year: "2025",
+        href: "https://www.teebuyclothing.com/",
+        stack: ["shopify"],
+        image: {
+          src: "https://ik.imagekit.io/codebyjerry/assets/teebuyclothing.png",
+          alt: "Teebuy Clothing Shopify storefront homepage",
         },
       },
     ] satisfies ArchiveWork[],

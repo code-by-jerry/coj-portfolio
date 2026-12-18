@@ -28,7 +28,9 @@ export function BrandProof({ note, brands }: BrandProofProps) {
                 title={brand.name}
               >
                 <img
-                  className="brand-proof__img"
+                  className={`brand-proof__img${
+                    brand.large ? " brand-proof__img--lg" : ""
+                  }`}
                   src={brand.src}
                   alt={`${brand.name} logo`}
                   loading="lazy"
