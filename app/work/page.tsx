@@ -40,18 +40,21 @@ const featuredAsArchive: ArchiveWork[] = works.projects.map((project) => ({
 
 const BOTTOM_WORKS = new Set(["SRISHANMUGASILKS", "ONLYBAMBUU"]);
 
-const orderedArchive = [
-  ...works.archive.items.filter((item) => !BOTTOM_WORKS.has(item.title)),
-  ...works.archive.items.filter((item) => BOTTOM_WORKS.has(item.title)),
-];
+function getWorkSortRank(item: ArchiveWork): number {
+  if (BOTTOM_WORKS.has(item.title)) return 4;
+  const href = item.href ?? "";
+  if (href.includes(".wasmer.app")) return 3;
+  if (href.includes(".vercel.app")) return 2;
+  if (item.stack.includes("shopify")) return 0;
+  return 1;
+}
 
-const allWorks: ArchiveWork[] = [
-  ...featuredAsArchive,
-  ...orderedArchive,
-].map((item, idx) => ({
-  ...item,
-  number: String(idx + 1).padStart(2, "0"),
-}));
+const allWorks: ArchiveWork[] = [...featuredAsArchive, ...works.archive.items]
+  .sort((a, b) => getWorkSortRank(a) - getWorkSortRank(b))
+  .map((item, idx) => ({
+    ...item,
+    number: String(idx + 1).padStart(2, "0"),
+  }));
 
 export default function WorkPage() {
   return (
