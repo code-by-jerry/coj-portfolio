@@ -85,6 +85,7 @@ export const seoPages: Record<SeoLandingData["slug"], SeoLandingData> = {
       "WEBLANKS.",
       "ONLYBAMBUU",
       "TEEBUY CLOTHING",
+      "THE DARTE",
       "FITOBEE",
       "SRISHANMUGASILKS",
     ],

@@ -618,7 +618,7 @@ button {
 }
 
 .section-head__title {
-  grid-column: 2 / 7;
+  grid-column: 1 / 7;
   font-family: var(--font-display), sans-serif;
   font-size: clamp(1.125rem, 1.8vw, 1.625rem);
   font-weight: 500;
@@ -1660,7 +1660,7 @@ button {
   }
 
   .section-head__title {
-    grid-column: 2 / 8;
+    grid-column: 1 / 8;
   }
 
   .section-head__meta {
@@ -1725,7 +1725,7 @@ button {
   }
 
   .section-head__title {
-    grid-column: 2 / 7;
+    grid-column: 1 / 7;
   }
 
   .section-head__meta {

@@ -38,7 +38,20 @@ const featuredAsArchive: ArchiveWork[] = works.projects.map((project) => ({
   },
 }));
 
-const allWorks: ArchiveWork[] = [...featuredAsArchive, ...works.archive.items];
+const BOTTOM_WORKS = new Set(["SRISHANMUGASILKS", "ONLYBAMBUU"]);
+
+const orderedArchive = [
+  ...works.archive.items.filter((item) => !BOTTOM_WORKS.has(item.title)),
+  ...works.archive.items.filter((item) => BOTTOM_WORKS.has(item.title)),
+];
+
+const allWorks: ArchiveWork[] = [
+  ...featuredAsArchive,
+  ...orderedArchive,
+].map((item, idx) => ({
+  ...item,
+  number: String(idx + 1).padStart(2, "0"),
+}));
 
 export default function WorkPage() {
   return (

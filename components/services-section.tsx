@@ -320,7 +320,6 @@ export default function ServicesSection() {
             <li key={s.index} className="services__item">
               <div className="services__icon">{s.icon}</div>
               <div className="services__body">
-                <span className="services__index">{s.index}</span>
                 <h3 className="services__name">{s.title}</h3>
                 <p className="services__copy">{s.copy}</p>
                 <ServiceBriefLink service={s.enquiryService}>

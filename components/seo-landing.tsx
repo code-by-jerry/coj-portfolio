@@ -240,7 +240,7 @@ export function SeoLandingPage({ data }: { data: SeoLandingData }) {
               <p className="mono mono--sm muted">{data.ctaNote}</p>
               <div className="works__more-actions">
                 <Link className="btn btn--outline" href="/work">
-                  All 23 works <span aria-hidden="true">→</span>
+                  All 24 works <span aria-hidden="true">→</span>
                 </Link>
                 <Link
                   className="btn btn--solid"

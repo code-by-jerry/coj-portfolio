@@ -41,7 +41,7 @@ export const hero = {
   lead: "I design and ship high-converting Shopify & e-commerce stores, fashion brand sites, business operations software, and mobile apps across Bangalore, Chennai, Coimbatore, and Tiruppur.",
   primaryCta: { label: "Start a project", href: "#contact" },
   link: { label: "Selected work", href: "#work" },
-  proof: "23 LIVE BUILDS · WEB, E-COMMERCE & APPS · REPLIES WITHIN 2 WORKING DAYS",
+  proof: "24 LIVE BUILDS · WEB, E-COMMERCE & APPS · REPLIES WITHIN 2 WORKING DAYS",
   image: {
     src: "https://ik.imagekit.io/codebyjerry/assets/Cinematic%20Nighttime%20Developer%20Workspace.webp",
     alt: "Code By Jerry at his desk, working across two monitors at night",
@@ -92,7 +92,7 @@ export type BrandLogo = {
 export const works = {
   number: "02",
   title: "Selected works",
-  meta: "01 — 23",
+  meta: "01 — 24",
   brandsNote: "Brands & businesses shipped for",
   brands: [
     {
@@ -239,7 +239,7 @@ export const works = {
   ] satisfies Project[],
   archive: {
     title: "Work archive",
-    meta: "05 — 23",
+    meta: "05 — 24",
     note: "More live builds — brand storefronts, commerce and internal systems.",
     items: [
       {
@@ -468,6 +468,18 @@ export const works = {
         image: {
           src: "https://ik.imagekit.io/codebyjerry/assets/teebuyclothing.png",
           alt: "Teebuy Clothing Shopify storefront homepage",
+        },
+      },
+      {
+        number: "24",
+        title: "THE DARTE",
+        category: "Fashion & D2C",
+        year: "2025",
+        href: "https://thedarte.com/",
+        stack: ["shopify"],
+        image: {
+          src: "https://ik.imagekit.io/codebyjerry/assets/thedarte.png",
+          alt: "The Darte Shopify storefront homepage",
         },
       },
     ] satisfies ArchiveWork[],
