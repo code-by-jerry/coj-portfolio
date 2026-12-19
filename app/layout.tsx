@@ -25,9 +25,10 @@ const mono = IBM_Plex_Mono({
 });
 
 const siteUrl = site.domain ? `https://${site.domain}` : "https://codebyjerry.online";
-const defaultTitle = `${site.name} — ${site.role} | Bangalore & Tamil Nadu`;
+const defaultTitle =
+  "Code By Jerry: Freelance Full-Stack & Shopify Developer | Remote, India";
 const description =
-  "Freelance full-stack developer serving Bangalore, Chennai, Coimbatore, Tiruppur & Tamil Nadu — e-commerce & Shopify stores, fashion brand websites, business & branding sites, business operations software, and mobile apps.";
+  "Freelance full-stack and Shopify developer working remotely with businesses across India: e-commerce stores, fashion brand websites, business software and mobile apps.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -77,7 +78,12 @@ const jsonLd = {
       knowsAbout: site.specialties,
       homeLocation: {
         "@type": "Place",
-        name: "Bangalore, Karnataka & Tiruppur, Tamil Nadu, India",
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Tiruppur",
+          addressRegion: "Tamil Nadu",
+          addressCountry: "IN",
+        },
       },
       sameAs: [site.linkedin, site.github],
     },
@@ -88,10 +94,10 @@ const jsonLd = {
       serviceType: site.specialties,
       description,
       url: siteUrl,
-      areaServed: site.areas.map((name) => ({
-        "@type": name === "Tamil Nadu" ? "State" : "City",
-        name,
-      })),
+      areaServed: {
+        "@type": "Country",
+        name: "India",
+      },
       provider: {
         "@id": `${siteUrl}/#person`,
       },

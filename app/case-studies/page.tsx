@@ -6,11 +6,12 @@ import { SiteHeader } from "@/components/site-header";
 import { caseStudies } from "@/content/case-studies";
 import { site } from "@/content/site";
 
-const caseStudiesDesc = `Structured project case study templates covering e-commerce storefronts, custom estimator sites, and business operations systems by ${site.name}.`;
+const caseStudiesDesc = `Project case studies covering e-commerce storefronts, custom estimator sites, and business operations systems by ${site.name}.`;
 
 export const metadata: Metadata = {
   title: "Case Studies — Architecture, Speed & Outcomes",
   description: caseStudiesDesc,
+  robots: { index: false, follow: true },
   alternates: { canonical: "/case-studies" },
   openGraph: {
     title: `Case Studies — ${site.name}`,
@@ -37,16 +38,14 @@ export default function CaseStudiesIndexPage() {
             </Link>
 
             <SectionHead
-              number="01"
               title="Case studies"
-              meta="TEMPLATE · CONTEXT PENDING"
+              meta="ARCHITECTURE · OUTCOMES"
             />
 
             <h1 className="headline">HOW PROJECTS ARE BUILT.</h1>
             <p className="work-page__lead">
-              Structured case study templates for flagship e-commerce, brand,
-              and operations builds. Select an entry to review or fill in problem
-              context, engineering decisions, metrics, and client quotes.
+              Selected e-commerce, brand, and business operations builds — detailed
+              breakdowns and metrics are being compiled.
             </p>
 
             <ol className="blog-list">
@@ -55,43 +54,44 @@ export default function CaseStudiesIndexPage() {
                   <div className="blog-row__meta mono mono--sm">
                     <span className="muted">{cs.number}</span>
                     <span>{cs.domain}</span>
-                    <span className="muted">{cs.year} · Template</span>
-                    <Link
-                      className="blog-row__thumb"
-                      href={`/case-studies/${cs.slug}`}
-                      tabIndex={-1}
-                      aria-hidden="true"
-                    >
-                      <img src={cs.heroImage.src} alt="" loading="lazy" />
-                    </Link>
+                    <span className="muted">{cs.year}</span>
+                    <div className="blog-row__thumb">
+                      <img src={cs.heroImage.src} alt={cs.heroImage.alt} loading="lazy" />
+                    </div>
                   </div>
 
                   <div className="blog-row__body">
                     <h2 className="blog-row__title">
-                      <Link href={`/case-studies/${cs.slug}`}>
-                        {cs.title.replace(/\.$/, "")}
-                      </Link>
+                      {cs.liveUrl ? (
+                        <a href={cs.liveUrl} target="_blank" rel="noreferrer">
+                          {cs.title.replace(/\.$/, "")}
+                        </a>
+                      ) : (
+                        cs.title.replace(/\.$/, "")
+                      )}
                     </h2>
                     <p className="blog-row__excerpt">{cs.summary}</p>
 
                     <div className="blog-row__foot">
-                      <Link
-                        className="text-link"
-                        href={`/case-studies/${cs.slug}`}
-                      >
-                        Open case study template <span aria-hidden="true">→</span>
-                      </Link>
-
                       {cs.liveUrl ? (
                         <a
-                          className="mono mono--sm muted"
+                          className="text-link"
                           href={cs.liveUrl}
                           target="_blank"
                           rel="noreferrer"
                         >
-                          Live URL ↗
+                          Visit live site <span aria-hidden="true">↗</span>
                         </a>
-                      ) : null}
+                      ) : (
+                        <span className="mono mono--sm muted">Internal system</span>
+                      )}
+
+                      <Link
+                        className="mono mono--sm muted"
+                        href="/#contact"
+                      >
+                        Build something similar →
+                      </Link>
                     </div>
                   </div>
                 </li>
@@ -100,7 +100,7 @@ export default function CaseStudiesIndexPage() {
 
             <div className="works__more seo-page__more">
               <p className="mono mono--sm muted">
-                Want to see all 16 shipped builds or discuss a new project?
+                Want to see all 24 shipped builds or discuss a new project?
               </p>
               <div className="works__more-actions">
                 <Link className="btn btn--outline" href="/work">

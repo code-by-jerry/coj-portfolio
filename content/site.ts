@@ -12,7 +12,7 @@ export const site = {
   github: "https://github.com/code-by-jerry",
   linkedin: "https://www.linkedin.com/in/code-by-jerry/",
   domain: "codebyjerry.online",
-  location: "Bangalore · Chennai · Coimbatore · Tiruppur",
+  location: "Tiruppur, Tamil Nadu · Remote, India",
   areas: ["Bangalore", "Chennai", "Coimbatore", "Tiruppur", "Tamil Nadu"],
   specialties: [
     "E-commerce & Shopify Development",
@@ -36,16 +36,16 @@ export const nav = [
 ];
 
 export const hero = {
-  kicker: "Freelance Full-Stack, Shopify & App Developer · Bangalore & Tamil Nadu",
+  kicker: "FREELANCE FULL-STACK, SHOPIFY & APP DEVELOPER · INDIA · REMOTE",
   title: ["IDEA IN,", "PRODUCT", "OUT."],
-  lead: "I design and ship high-converting Shopify & e-commerce stores, fashion brand sites, business operations software, and mobile apps across Bangalore, Chennai, Coimbatore, and Tiruppur.",
+  lead: "I design and ship high-converting Shopify & e-commerce stores, fashion brand sites, business operations software, and mobile apps for businesses across India. Based in Tiruppur, Tamil Nadu. Working remotely with clients anywhere.",
   primaryCta: { label: "Start a project", href: "#contact" },
   link: { label: "Selected work", href: "#work" },
   proof: "24 LIVE BUILDS · WEB, E-COMMERCE & APPS · REPLIES WITHIN 2 WORKING DAYS",
   image: {
     src: "https://ik.imagekit.io/codebyjerry/assets/Cinematic%20Nighttime%20Developer%20Workspace.webp",
     alt: "Code By Jerry at his desk, working across two monitors at night",
-    caption: "CODE BY JERRY, AT WORK · BANGALORE",
+    caption: "CODE BY JERRY, AT WORK",
   },
 };
 
@@ -574,7 +574,7 @@ export const contact = {
   title: "Contact",
   meta: "ENQUIRIES",
   headline: ["LET'S BUILD", "WHAT COMES", "NEXT."],
-  copy: "Available for freelance projects across Bangalore, Chennai, Coimbatore, Tamil Nadu, and remote — e-commerce & fashion brand sites, business websites, branding, operations tools, and mobile apps for business. Send the brief and timeline; I reply within two working days.",
+  copy: "Available for freelance projects across India, remote-first. Send the brief and timeline; I reply within two working days.",
   actions: [
     { label: "Start a project", href: "mailto:hello@codebyjerry.online", style: "solid" as const },
     { label: "WhatsApp", href: site.whatsapp, style: "outline" as const },
@@ -621,7 +621,7 @@ export const footer = {
   index: nav,
   studio: {
     title: "Freelance",
-    lines: ["Independent developer —", "e-commerce, web, operations & apps."],
+    lines: ["Based in Tiruppur ·", "Working remotely across India."],
   },
   credits: "CODE BY JERRY — FREELANCE FULL-STACK DEVELOPER · BUILT WITH NEXT.JS",
 };

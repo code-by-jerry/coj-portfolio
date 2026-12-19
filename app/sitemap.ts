@@ -1,5 +1,4 @@
 import type { MetadataRoute } from "next";
-import { caseStudies } from "@/content/case-studies";
 import { seoPageList } from "@/content/seo-pages";
 import { site } from "@/content/site";
 import { getPublishedPosts } from "@/lib/blog-firestore";
@@ -30,23 +29,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 0.9,
     },
-    {
-      url: `${siteUrl}/case-studies`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
     ...seoPageList.map((page) => ({
       url: `${siteUrl}/${page.slug}`,
       lastModified: now,
       changeFrequency: "monthly" as const,
       priority: 0.9,
-    })),
-    ...caseStudies.map((cs) => ({
-      url: `${siteUrl}/case-studies/${cs.slug}`,
-      lastModified: now,
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
     })),
   ];
 

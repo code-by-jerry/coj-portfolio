@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PlaceholderPlate } from "@/components/placeholder-plate";
 import { SectionHead } from "@/components/section-head";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -120,23 +119,6 @@ export function SeoLandingPage({ data }: { data: SeoLandingData }) {
                 View case studies <span aria-hidden="true">→</span>
               </Link>
             </div>
-
-            {data.placeholders.length > 0 ? (
-              <div
-                className={`seo-placeholders${
-                  data.placeholders.length > 1 ? " seo-placeholders--two" : ""
-                }`}
-              >
-                {data.placeholders.map((item) => (
-                  <PlaceholderPlate
-                    key={item.label}
-                    label={item.label}
-                    hint={item.hint}
-                    aspect={item.aspect}
-                  />
-                ))}
-              </div>
-            ) : null}
           </div>
         </section>
 
