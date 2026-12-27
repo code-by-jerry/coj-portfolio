@@ -3,9 +3,41 @@
 import { useEffect, useRef, useState } from "react";
 import "./SystemDiagram.css";
 
+const PHASE_TIMELINE_POINTS: Array<[number, number]> = [
+  [168, 454],
+  [355, 434],
+  [540, 435],
+  [780, 452],
+  [1014, 440],
+];
+
+const PRIMARY_NODES = [
+  { index: "01", x: 24, title: "CLIENT", lines: ["BROWSER / MOBILE"] },
+  { index: "02", x: 264, title: "FRONTEND", lines: ["NEXT.JS · REACT · TS"] },
+  {
+    index: "03",
+    x: 504,
+    title: "API",
+    lines: ["NODE · LARAVEL ·", "REST / GRAPHQL"],
+  },
+  {
+    index: "04",
+    x: 744,
+    title: "DATA + QUEUES",
+    lines: ["POSTGRES · MYSQL", "JOBS"],
+  },
+  {
+    index: "05",
+    x: 984,
+    title: "COMMERCE",
+    lines: ["SHOPIFY · STRIPE ·", "RAZORPAY"],
+  },
+];
+
 export default function SystemDiagram() {
   const figureRef = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
+  const [activePhase, setActivePhase] = useState(0);
 
   useEffect(() => {
     const element = figureRef.current;
@@ -30,6 +62,22 @@ export default function SystemDiagram() {
 
     return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    if (!visible) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setActivePhase(1);
+      return;
+    }
+
+    const timer = window.setInterval(() => {
+      setActivePhase((prev) => (prev + 1) % PRIMARY_NODES.length);
+    }, 2200);
+
+    return () => window.clearInterval(timer);
+  }, [visible]);
+
+  const [timelineX, timelineY] = PHASE_TIMELINE_POINTS[activePhase];
 
   return (
     <figure
@@ -72,33 +120,57 @@ export default function SystemDiagram() {
 
             {/* Main flow connectors */}
             <g className="diagram-connectors">
-              <path className="draw-line" pathLength={1} d="M216 252H264" />
-              <path className="draw-line" pathLength={1} d="M456 252H504" />
-              <path className="draw-line" pathLength={1} d="M696 252H744" />
-              <path className="draw-line" pathLength={1} d="M936 252H984" />
+              <path
+                className={`draw-line${activePhase === 1 ? " is-flow-active" : ""}`}
+                pathLength={1}
+                d="M216 252H264"
+              />
+              <path
+                className={`draw-line${activePhase === 2 ? " is-flow-active" : ""}`}
+                pathLength={1}
+                d="M456 252H504"
+              />
+              <path
+                className={`draw-line${activePhase === 3 ? " is-flow-active" : ""}`}
+                pathLength={1}
+                d="M696 252H744"
+              />
+              <path
+                className={`draw-line${activePhase === 4 ? " is-flow-active" : ""}`}
+                pathLength={1}
+                d="M936 252H984"
+              />
 
               {/* Frontend → CDN / Edge */}
               <path
-                className="draw-line secondary-connector"
+                className={`draw-line secondary-connector${
+                  activePhase === 1 ? " is-flow-active" : ""
+                }`}
                 pathLength={1}
                 d="M360 288V336H216V360"
               />
 
               {/* API → Webhooks → Commerce */}
               <path
-                className="draw-line secondary-connector"
+                className={`draw-line secondary-connector${
+                  activePhase === 2 ? " is-flow-active" : ""
+                }`}
                 pathLength={1}
                 d="M600 288V360"
               />
               <path
-                className="draw-line secondary-connector"
+                className={`draw-line secondary-connector${
+                  activePhase === 4 ? " is-flow-active" : ""
+                }`}
                 pathLength={1}
                 d="M696 384H816V336H1080V288"
               />
 
               {/* Data → SEO */}
               <path
-                className="draw-line secondary-connector"
+                className={`draw-line secondary-connector${
+                  activePhase === 3 ? " is-flow-active" : ""
+                }`}
                 pathLength={1}
                 d="M840 216V168H936V144"
               />
@@ -141,84 +213,79 @@ export default function SystemDiagram() {
 
             {/* Primary node badges */}
             <g className="diagram-badges">
-              <text x="24" y="202">
-                01
-              </text>
-
-              <g className="active-badge">
-                <rect x="264" y="184" width="27" height="24" />
-                <text x="277.5" y="200" textAnchor="middle">
-                  02
-                </text>
-              </g>
-
-              <text x="504" y="202">
-                03
-              </text>
-              <text x="744" y="202">
-                04
-              </text>
-              <text x="984" y="202">
-                05
-              </text>
+              {PRIMARY_NODES.map((node, idx) => {
+                const isActive = idx === activePhase;
+                return isActive ? (
+                  <g className="active-badge" key={node.index}>
+                    <rect x={node.x} y="184" width="27" height="24" />
+                    <text x={node.x + 13.5} y="200" textAnchor="middle">
+                      {node.index}
+                    </text>
+                  </g>
+                ) : (
+                  <text key={node.index} x={node.x} y="202">
+                    {node.index}
+                  </text>
+                );
+              })}
             </g>
 
             {/* Primary architecture nodes */}
             <g className="primary-nodes">
-              <Node x={24} title="CLIENT" lines={["BROWSER / MOBILE"]} />
-
-              <Node x={264} title="FRONTEND" lines={["NEXT.JS · REACT · TS"]} />
-
-              <Node
-                x={504}
-                title="API"
-                lines={["NODE · LARAVEL ·", "REST / GRAPHQL"]}
-              />
-
-              <Node
-                x={744}
-                title="DATA + QUEUES"
-                lines={["POSTGRES · MYSQL", "JOBS"]}
-              />
-
-              <Node
-                x={984}
-                title="COMMERCE"
-                lines={["SHOPIFY · STRIPE ·", "RAZORPAY"]}
-              />
+              {PRIMARY_NODES.map((node, idx) => (
+                <Node
+                  key={node.index}
+                  x={node.x}
+                  title={node.title}
+                  lines={node.lines}
+                  active={idx === activePhase}
+                />
+              ))}
             </g>
 
             {/* Secondary architecture nodes */}
             <g className="secondary-nodes">
               {/* CDN / Edge */}
-              <rect x="120" y="360" width="192" height="48" />
-              <text x="132" y="379" className="node-title">
-                CDN / EDGE
-              </text>
-              <path d="M120 384H312" className="node-divider" />
-              <text x="132" y="399" className="node-stack">
-                VERCEL · CLOUDFLARE
-              </text>
+              <g className={activePhase === 1 ? "secondary-node is-active" : "secondary-node"}>
+                <rect x="120" y="360" width="192" height="48" />
+                <text x="132" y="379" className="node-title">
+                  CDN / EDGE
+                </text>
+                <path d="M120 384H312" className="node-divider" />
+                <text x="132" y="399" className="node-stack">
+                  VERCEL · CLOUDFLARE
+                </text>
+              </g>
 
               {/* Webhooks */}
-              <rect x="504" y="360" width="192" height="48" />
-              <text x="516" y="379" className="node-title">
-                WEBHOOKS
-              </text>
-              <path d="M504 384H696" className="node-divider" />
-              <text x="516" y="399" className="node-stack">
-                EVENTS · SYNC
-              </text>
+              <g
+                className={
+                  activePhase === 2 || activePhase === 4
+                    ? "secondary-node is-active"
+                    : "secondary-node"
+                }
+              >
+                <rect x="504" y="360" width="192" height="48" />
+                <text x="516" y="379" className="node-title">
+                  WEBHOOKS
+                </text>
+                <path d="M504 384H696" className="node-divider" />
+                <text x="516" y="399" className="node-stack">
+                  EVENTS · SYNC
+                </text>
+              </g>
 
               {/* SEO */}
-              <rect x="840" y="96" width="192" height="48" />
-              <text x="852" y="115" className="node-title">
-                SEO / DELIVERY
-              </text>
-              <path d="M840 120H1032" className="node-divider" />
-              <text x="852" y="135" className="node-stack">
-                CWV · SITEMAPS
-              </text>
+              <g className={activePhase === 3 ? "secondary-node is-active" : "secondary-node"}>
+                <rect x="840" y="96" width="192" height="48" />
+                <text x="852" y="115" className="node-title">
+                  SEO / DELIVERY
+                </text>
+                <path d="M840 120H1032" className="node-divider" />
+                <text x="852" y="135" className="node-stack">
+                  CWV · SITEMAPS
+                </text>
+              </g>
             </g>
 
             {/* Timeline baseline */}
@@ -257,6 +324,14 @@ export default function SystemDiagram() {
               <rect x="537.5" y="432.5" width="5" height="5" />
               <rect x="1011.5" y="437.5" width="5" height="5" />
 
+              {/* Moving phase indicator */}
+              <circle
+                className="timeline-phase-dot"
+                cx={timelineX}
+                cy={timelineY}
+                r="4.5"
+              />
+
               {/* Dashed tangent handles */}
               <g className="tangent-handles">
                 <path d="M144 454H190" />
@@ -284,11 +359,12 @@ interface NodeProps {
   x: number;
   title: string;
   lines: string[];
+  active?: boolean;
 }
 
-function Node({ x, title, lines }: NodeProps) {
+function Node({ x, title, lines, active }: NodeProps) {
   return (
-    <g className="architecture-node">
+    <g className={`architecture-node${active ? " is-active" : ""}`}>
       <rect x={x} y="216" width="192" height="72" />
 
       <text x={x + 12} y="235" className="node-title">

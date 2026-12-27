@@ -527,38 +527,64 @@ export const stack = {
 
 export const approach = {
   number: "05",
-  title: "Approach",
-  meta: "BRIEF · SHIP",
-  headline: "A practice of few dependencies and long attention.",
-  copy: [
-    "The method is reduction: one clear data model per product, as few moving parts as the brief allows, and as much time on the real content as the build needs.",
-    "Content and structure come before animation. Detail arrives last, and only where a thumb or an eye will actually meet it.",
+  title: "What I do",
+  meta: "SELL · GROW · SAVE TIME",
+  headline:
+    "Websites, online stores and business tools that help you sell and save time.",
+  intro: "Freelance developer in Tiruppur, working with businesses across India.",
+  cards: [
+    {
+      index: "01",
+      title: "Sell online",
+      copy: "Online stores with secure payments, so customers can order by themselves.",
+      forLine: "For: fashion brands, shops, product makers",
+    },
+    {
+      index: "02",
+      title: "Get enquiries",
+      copy: "Fast, mobile-friendly websites and catalogues that make it easy to contact you.",
+      forLine: "For: exporters, construction, clinics, services",
+    },
+    {
+      index: "03",
+      title: "Save time",
+      copy: "Order, stock and task automation that cuts repeated manual work.",
+      forLine: "For: any business doing things by hand",
+    },
   ],
-  items: [
+  howItWorksTitle: "How it works",
+  steps: [
     {
       number: "01",
-      title: "Brief",
-      body: "Read the business before the design. Who pays, what they need to see first, and what has to work on a slow connection.",
+      label: "1. We talk:",
+      detail: "you tell me what you need.",
     },
     {
       number: "02",
-      title: "Structure",
-      body: "Schema, routes and states first. Screens are cheap once the model is honest.",
+      label: "2. You get a plan:",
+      detail: "scope, price and timeline in writing.",
     },
     {
       number: "03",
-      title: "Build",
-      body: "Components, APIs and content in parallel, reviewed weekly on a real URL — not a screenshot.",
+      label: "3. I build:",
+      detail: "you see progress and give feedback.",
     },
     {
       number: "04",
-      title: "Ship",
-      body: "Performance budget, analytics, redirects and a handover document the next developer can read.",
+      label: "4. We launch:",
+      detail: "I set it up and show you how to use it.",
     },
   ],
-  quote: "The fastest page is the one that never has to load.",
-  quoteMeta: "WORKING MAXIM · CODE BY JERRY",
-  link: { label: "Start a project", href: "#contact" },
+  closingLine: "Tell me what's slowing your business down.",
+  ctaLabel: "Message me on WhatsApp",
+  banner: {
+    desktopSrc:
+      "https://ik.imagekit.io/codebyjerryofficial/store%20banner%20desktop.webp",
+    mobileSrc:
+      "https://ik.imagekit.io/codebyjerryofficial/store%20banner%20mobile.webp",
+    alt: "Code By Jerry online store and business solutions banner",
+    href: "#contact",
+  },
 };
 
 export const notes = {

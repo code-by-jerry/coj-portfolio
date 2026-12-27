@@ -2,7 +2,6 @@
 
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { siWhatsapp } from "simple-icons";
 import { ENQUIRY_SERVICE_EVENT, EnquiryForm } from "@/components/enquiry-form";
 import { site } from "@/content/site";
 
@@ -96,11 +95,17 @@ export function FloatingEnquiry() {
       >
         <svg
           viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.75"
+          strokeLinecap="round"
+          strokeLinejoin="round"
           aria-hidden="true"
           focusable="false"
           className="floating-whatsapp__icon"
         >
-          <path d={siWhatsapp.path} />
+          <path d="M3 21l1.65-3.8A9 9 0 1 1 7.2 19.65L3 21z" />
+          <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
         </svg>
       </a>
 

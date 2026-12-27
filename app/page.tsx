@@ -2,7 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { BrandProof } from "@/components/brand-proof";
 import { EnquiryForm } from "@/components/enquiry-form";
-import { PillarsSection } from "@/components/pillars-section";
+import {
+  GetEnquiriesIcon,
+  SaveTimeIcon,
+  SellOnlineIcon,
+} from "@/components/pillars-section";
 import { ProjectCard } from "@/components/project";
 import { SectionHead } from "@/components/section-head";
 import ServicesSection from "@/components/services-section";
@@ -84,11 +88,13 @@ export default async function Home() {
 
           <BrandProof note={works.brandsNote} brands={works.brands} />
 
-          {works.projects.map((project) => (
-            <ProjectCard key={project.index} project={project} />
-          ))}
-
           <div className="shell">
+            <div className="works__grid">
+              {works.projects.map((project) => (
+                <ProjectCard key={project.index} project={project} />
+              ))}
+            </div>
+
             <div className="works__more">
               <p className="mono mono--sm muted">{works.archive.note}</p>
               <div className="works__more-actions">
@@ -103,11 +109,98 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* 03 — Services */}
+        {/* 03 — What I do */}
+        <section className="section theme-dark" id="approach">
+          <div className="shell">
+            <SectionHead
+              number={approach.number}
+              title={approach.title}
+              meta={approach.meta}
+            />
+
+            <h2 id="approach-headline" className="headline headline--mixed">
+              {approach.headline}
+            </h2>
+
+            <div className="section__body">
+              <div className="section__copy">
+                <p>{approach.intro}</p>
+              </div>
+            </div>
+
+            <div className="pillars" aria-labelledby="approach-headline">
+              <ol className="pillars__grid pillars__grid--three">
+                {approach.cards.map((card, idx) => {
+                  const Icon =
+                    idx === 0
+                      ? SellOnlineIcon
+                      : idx === 1
+                        ? GetEnquiriesIcon
+                        : SaveTimeIcon;
+                  return (
+                    <li className="pillars__item" key={card.index} tabIndex={0}>
+                      <div className="pillars__icon">
+                        <Icon />
+                      </div>
+                      <span className="pillars__index">{card.index}</span>
+                      <h3 className="pillars__title">{card.title}</h3>
+                      <p className="pillars__copy">{card.copy}</p>
+                      <p className="mono mono--sm pillars__for">{card.forLine}</p>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+
+            <div className="how-it-works">
+              <h3 className="mono mono--sm muted how-it-works__title">
+                {approach.howItWorksTitle}
+              </h3>
+              <ol className="how-it-works__grid">
+                {approach.steps.map((step) => (
+                  <li className="how-it-works__step" key={step.number}>
+                    <strong className="how-it-works__label">{step.label}</strong>{" "}
+                    <span className="how-it-works__detail">{step.detail}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <div className="what-i-do__foot">
+              <p className="what-i-do__closing">{approach.closingLine}</p>
+              <a
+                className="btn btn--solid"
+                href={site.whatsapp}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {approach.ctaLabel} <span aria-hidden="true">→</span>
+              </a>
+            </div>
+
+            <a className="promo-banner__frame" href={approach.banner.href}>
+              <picture>
+                <source
+                  media="(max-width: 767px)"
+                  srcSet={approach.banner.mobileSrc}
+                />
+                <img
+                  className="promo-banner__img"
+                  src={approach.banner.desktopSrc}
+                  alt={approach.banner.alt}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+            </a>
+          </div>
+        </section>
+
+        {/* 04 — Services */}
         <ServicesSection />
 
-        {/* 04 — Engineering & Stack */}
-        <section className="section stack" id="stack">
+        {/* 05 — Engineering & Stack */}
+        <section className="section theme-dark stack" id="stack">
           <div className="shell">
             <SectionHead number={stack.number} title={stack.title} meta={stack.meta} />
 
@@ -133,42 +226,6 @@ export default async function Home() {
               </p>
               <a className="btn btn--outline" href={stack.link.href}>
                 {stack.link.label} <span aria-hidden="true">→</span>
-              </a>
-            </div>
-          </div>
-        </section>
-
-        {/* 05 — Approach */}
-        <section className="section theme-dark" id="approach">
-          <div className="shell">
-            <SectionHead
-              number={approach.number}
-              title={approach.title}
-              meta={approach.meta}
-            />
-
-            <h2 id="approach-headline" className="headline headline--mixed">
-              {approach.headline}
-            </h2>
-
-            <div className="section__body">
-              <div className="section__copy">
-                {approach.copy.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
-              </div>
-            </div>
-
-            <PillarsSection labelledBy="approach-headline" />
-
-            <div className="quote">
-              <p>{approach.quote}</p>
-              <span className="mono mono--sm">{approach.quoteMeta}</span>
-            </div>
-
-            <div className="approach__actions">
-              <a className="btn btn--solid" href={approach.link.href}>
-                {approach.link.label} <span aria-hidden="true">→</span>
               </a>
             </div>
           </div>

@@ -37,8 +37,8 @@ function WebIcon() {
       <circle className="mask" cx="12" cy="11" r="1.5" />
       <circle className="mask" cx="18" cy="11" r="1.5" />
       <circle className="mask" cx="24" cy="11" r="1.5" />
-      <polyline points="40,30 28,40 40,50" />
-      <polyline points="68,30 80,40 68,50" />
+      <polyline className="svc-pulse" points="40,30 28,40 40,50" />
+      <polyline className="svc-pulse svc-pulse--delay" points="68,30 80,40 68,50" />
       <line x1="58" y1="28" x2="50" y2="52" />
     </Svg>
   );
@@ -53,7 +53,7 @@ function MobileIcon() {
         <path d="M64 40H112" />
         <path d="M64 51H84V60H112" />
       </g>
-      <path d="M64 21H84V12H112" />
+      <path className="svc-flow" strokeDasharray="6 6" d="M64 21H84V12H112" />
       <rect x="30" y="4" width="34" height="60" rx="4" />
       <line className="faint" x1="40" y1="9" x2="54" y2="9" />
       <rect x="36" y="16" width="10" height="10" />
@@ -62,7 +62,7 @@ function MobileIcon() {
       <rect x="48" y="30" width="10" height="10" />
       <rect className="faint" x="36" y="44" width="22" height="6" />
       <line className="faint" x1="42" y1="58" x2="52" y2="58" />
-      <circle className="mask" cx="112" cy="12" r="3" />
+      <circle className="mask svc-pulse" cx="112" cy="12" r="3" />
       <circle className="mask" cx="112" cy="40" r="3" />
       <circle className="mask" cx="112" cy="60" r="3" />
     </Svg>
@@ -90,7 +90,7 @@ function AiIcon() {
           )),
         )}
       </g>
-      <polyline points="16,36 56,28 96,24 121.5,24" />
+      <polyline className="svc-flow" strokeDasharray="7 5" points="16,36 56,28 96,24 121.5,24" />
       {L1.map((y) => (
         <circle key={`n1-${y}`} className="mask" cx="16" cy={y} r="3" />
       ))}
@@ -100,7 +100,7 @@ function AiIcon() {
       {L3.map((y) => (
         <circle key={`n3-${y}`} className="mask" cx="96" cy={y} r="3" />
       ))}
-      <rect className="mask" x="121.5" y="21.5" width="5" height="5" />
+      <rect className="mask svc-pulse" x="121.5" y="21.5" width="5" height="5" />
     </Svg>
   );
 }
@@ -113,8 +113,8 @@ function CommerceIcon() {
       <path d="M42 24V18A10 10 0 0 1 62 18V24" />
       <rect x="30" y="24" width="44" height="40" />
       <line className="faint" x1="30" y1="34" x2="74" y2="34" />
-      <polyline points="44,48 50,54 62,42" />
-      <rect x="86" y="12" width="22" height="18" />
+      <polyline className="svc-pulse" points="44,48 50,54 62,42" />
+      <rect className="svc-pulse svc-pulse--delay" x="86" y="12" width="22" height="18" />
       <line x1="90" y1="24" x2="104" y2="24" className="faint" />
       <g className="faint">
         <rect x="112" y="12" width="22" height="18" />
@@ -145,9 +145,9 @@ function OpsIcon() {
       <line x1="80" y1="25" x2="80" y2="31" />
       <line x1="56" y1="37" x2="56" y2="43" />
       <line x1="88" y1="49" x2="88" y2="55" />
-      <circle className="mask" cx="108" cy="28" r="3" />
-      <circle className="mask" cx="108" cy="40" r="3" />
-      <circle className="mask" cx="108" cy="52" r="3" />
+      <circle className="mask svc-pulse" cx="108" cy="28" r="3" />
+      <circle className="mask svc-pulse svc-pulse--delay" cx="108" cy="40" r="3" />
+      <circle className="mask svc-pulse" cx="108" cy="52" r="3" />
     </Svg>
   );
 }
@@ -168,9 +168,9 @@ function PaymentsIcon() {
         <line x1="42" y1="55" x2="52" y2="55" />
         <line x1="56" y1="55" x2="66" y2="55" />
       </g>
-      <path d="M84 38H104V22H120" />
+      <path className="svc-flow" strokeDasharray="6 6" d="M84 38H104V22H120" />
       <circle className="mask" cx="84" cy="38" r="3" />
-      <rect className="mask" x="120" y="14" width="16" height="16" />
+      <rect className="mask svc-pulse" x="120" y="14" width="16" height="16" />
       <polyline points="124,22 127.5,26 132,18" />
     </Svg>
   );
@@ -188,10 +188,10 @@ function LogisticsIcon() {
           <line key={`t-${x}`} x1={x} y1="65" x2={x} y2="68" />
         ))}
       </g>
-      <polyline points="10,56 46,56 46,34 88,34 88,16 122,16" />
+      <polyline className="svc-flow" strokeDasharray="7 6" points="10,56 46,56 46,34 88,34 88,16 122,16" />
       <circle className="mask" cx="10" cy="56" r="3" />
-      <circle className="mask" cx="46" cy="45" r="3" />
-      <circle className="mask" cx="88" cy="25" r="3" />
+      <circle className="mask svc-pulse" cx="46" cy="45" r="3" />
+      <circle className="mask svc-pulse svc-pulse--delay" cx="88" cy="25" r="3" />
       <rect className="mask" x="122" y="8" width="14" height="16" />
       <line className="faint" x1="129" y1="8" x2="129" y2="24" />
     </Svg>
@@ -211,10 +211,10 @@ function AutomationIcon() {
       <line className="faint" x1="64" y1="31" x2="76" y2="31" />
       <line className="faint" x1="64" y1="37" x2="72" y2="37" />
       <rect x="110" y="24" width="24" height="20" />
-      <polyline points="118,34 122,38 128,30" />
-      <line x1="30" y1="34" x2="58" y2="34" />
+      <polyline className="svc-pulse" points="118,34 122,38 128,30" />
+      <line className="svc-flow" strokeDasharray="5 5" x1="30" y1="34" x2="58" y2="34" />
       <polyline points="54,30 58,34 54,38" />
-      <line x1="82" y1="34" x2="110" y2="34" />
+      <line className="svc-flow" strokeDasharray="5 5" x1="82" y1="34" x2="110" y2="34" />
       <polyline points="106,30 110,34 106,38" />
       <circle className="mask" cx="30" cy="34" r="3" />
       <circle className="mask" cx="82" cy="34" r="3" />
@@ -299,7 +299,7 @@ export default function ServicesSection() {
   return (
     <section
       id="services"
-      className="section theme-dark services"
+      className="section services"
       aria-labelledby="services-title"
     >
       <div className="shell">

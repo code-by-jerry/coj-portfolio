@@ -60,11 +60,26 @@
   color: var(--ink);
 }
 
+.architecture-node,
+.secondary-node {
+  opacity: 0.55;
+}
+
+.architecture-node.is-active,
+.secondary-node.is-active {
+  opacity: 1;
+}
+
 .architecture-node rect,
 .secondary-nodes rect {
   fill: var(--surface);
   stroke: var(--ink);
   vector-effect: non-scaling-stroke;
+}
+
+.architecture-node.is-active rect,
+.secondary-node.is-active rect {
+  stroke-width: 1.5;
 }
 
 .architecture-node .node-title,
@@ -120,6 +135,17 @@
 
 .secondary-connector {
   opacity: 0.35;
+}
+
+.diagram-connectors .draw-line.is-flow-active {
+  opacity: 1;
+  stroke-width: 1.5;
+}
+
+.timeline-phase-dot {
+  fill: var(--ink);
+  stroke: var(--surface);
+  stroke-width: 1.5;
 }
 
 .diagram-junctions {
@@ -194,6 +220,17 @@
 /* Reveal animation */
 
 @media (prefers-reduced-motion: no-preference) {
+  .architecture-node,
+  .secondary-node {
+    transition: opacity 600ms ease;
+  }
+
+  .timeline-phase-dot {
+    transition:
+      cx 900ms cubic-bezier(0.22, 1, 0.36, 1),
+      cy 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
   .system-figure .draw-line {
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
