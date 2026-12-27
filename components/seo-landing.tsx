@@ -6,6 +6,8 @@ import { SiteHeader } from "@/components/site-header";
 import { SpecList } from "@/components/spec-list";
 import { resolveRelatedWorks, type SeoLandingData } from "@/content/seo-pages";
 import { site } from "@/content/site";
+import { getPublishedPosts } from "@/lib/blog-firestore";
+import { formatPostDate } from "@/lib/blog-types";
 
 export function buildSeoMetadata(data: SeoLandingData): Metadata {
   return {
@@ -26,10 +28,14 @@ export function buildSeoMetadata(data: SeoLandingData): Metadata {
   };
 }
 
-export function SeoLandingPage({ data }: { data: SeoLandingData }) {
+export async function SeoLandingPage({ data }: { data: SeoLandingData }) {
   const siteUrl = site.domain ? `https://${site.domain}` : "https://codebyjerry.online";
   const pageUrl = `${siteUrl}/${data.slug}`;
   const relatedWorks = resolveRelatedWorks(data.relatedWorkTitles);
+  const allPosts = await getPublishedPosts();
+  const relatedGuides = allPosts
+    .filter((post) => data.blogCategories.includes(post.category))
+    .slice(0, 3);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -40,10 +46,10 @@ export function SeoLandingPage({ data }: { data: SeoLandingData }) {
         serviceType: data.serviceType,
         description: data.metaDescription,
         url: pageUrl,
-        areaServed: site.areas.map((name) => ({
-          "@type": name === "Tamil Nadu" ? "State" : "City",
-          name,
-        })),
+        areaServed: {
+          "@type": "Country",
+          name: "India",
+        },
         provider: {
           "@type": "Person",
           name: site.name,
@@ -204,7 +210,49 @@ export function SeoLandingPage({ data }: { data: SeoLandingData }) {
           </section>
         ) : null}
 
-        {/* 04 — FAQ */}
+        {/* 04 — Related Guides from Blog */}
+        {relatedGuides.length > 0 ? (
+          <section className="section seo-faq-section">
+            <div className="shell">
+              <SectionHead
+                number="04"
+                title="Related guides"
+                meta="FROM THE BLOG"
+              />
+
+              <ol className="blog-list">
+                {relatedGuides.map((post, idx) => (
+                  <li className="blog-row" key={post.id}>
+                    <div className="blog-row__meta mono mono--sm">
+                      <span className="muted">
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                      <span>{post.category}</span>
+                      <span className="muted">
+                        {formatPostDate(post.publishedAt || post.updatedAt)} ·{" "}
+                        {post.readingTime} min read
+                      </span>
+                    </div>
+
+                    <div className="blog-row__body">
+                      <h3 className="blog-row__title">
+                        <Link href={`/blog/${post.slug}`}>{post.title}</Link>
+                      </h3>
+                      <p className="blog-row__excerpt">{post.excerpt}</p>
+                      <div className="blog-row__foot">
+                        <Link className="text-link" href={`/blog/${post.slug}`}>
+                          Read guide <span aria-hidden="true">→</span>
+                        </Link>
+                      </div>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </section>
+        ) : null}
+
+        {/* FAQ */}
         <section className="section seo-faq-section">
           <div className="shell">
             <SectionHead number="04" title="FAQ" meta="COMMON QUESTIONS" />

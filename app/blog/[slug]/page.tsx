@@ -5,7 +5,11 @@ import { MarkdownContent } from "@/components/markdown-content";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { site } from "@/content/site";
-import { getPublishedPostBySlug } from "@/lib/blog-firestore";
+import { seoPageList } from "@/content/seo-pages";
+import {
+  getPublishedPostBySlug,
+  getPublishedPosts,
+} from "@/lib/blog-firestore";
 import { formatPostDate } from "@/lib/blog-types";
 
 export const dynamic = "force-dynamic";
@@ -54,11 +58,26 @@ export async function generateMetadata({
 
 export default async function BlogArticlePage({ params }: ArticlePageProps) {
   const { slug } = await params;
-  const post = await getPublishedPostBySlug(slug);
+  const [post, allPosts] = await Promise.all([
+    getPublishedPostBySlug(slug),
+    getPublishedPosts(),
+  ]);
 
   if (!post) {
     notFound();
   }
+
+  const relatedService = seoPageList.find((page) =>
+    page.blogCategories.includes(post.category),
+  );
+  const relatedPosts = allPosts
+    .filter((item) => item.slug !== post.slug)
+    .sort((a, b) => {
+      const aMatch = a.category === post.category ? 1 : 0;
+      const bMatch = b.category === post.category ? 1 : 0;
+      return bMatch - aMatch;
+    })
+    .slice(0, 3);
 
   const siteUrl = site.domain ? `https://${site.domain}` : "https://codebyjerry.online";
   const articleUrl = `${siteUrl}/blog/${post.slug}`;
@@ -133,6 +152,15 @@ export default async function BlogArticlePage({ params }: ArticlePageProps) {
                   <p className="mono mono--sm muted">{site.role}</p>
                 </div>
 
+                {relatedService ? (
+                  <div className="article-aside__block">
+                    <h2 className="mono mono--sm muted">Related service</h2>
+                    <Link className="text-link" href={`/${relatedService.slug}`}>
+                      {relatedService.navLabel} <span aria-hidden="true">→</span>
+                    </Link>
+                  </div>
+                ) : null}
+
                 {post.tags.length > 0 ? (
                   <div className="article-aside__block">
                     <h2 className="mono mono--sm muted">Topics</h2>
@@ -147,6 +175,33 @@ export default async function BlogArticlePage({ params }: ArticlePageProps) {
                 ) : null}
               </aside>
             </div>
+
+            {relatedPosts.length > 0 ? (
+              <section className="article-related" aria-label="Related articles">
+                <p className="mono mono--sm muted">Keep reading</p>
+                <ol className="blog-list">
+                  {relatedPosts.map((item, idx) => (
+                    <li className="blog-row" key={item.id}>
+                      <div className="blog-row__meta mono mono--sm">
+                        <span className="muted">
+                          {String(idx + 1).padStart(2, "0")}
+                        </span>
+                        <span>{item.category}</span>
+                        <span className="muted">
+                          {item.readingTime} min read
+                        </span>
+                      </div>
+                      <div className="blog-row__body">
+                        <h3 className="blog-row__title">
+                          <Link href={`/blog/${item.slug}`}>{item.title}</Link>
+                        </h3>
+                        <p className="blog-row__excerpt">{item.excerpt}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            ) : null}
 
             <div className="works__more">
               <p className="mono mono--sm muted">

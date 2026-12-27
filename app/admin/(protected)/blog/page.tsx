@@ -3,7 +3,10 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { BLOG_SEED_POSTS } from "@/content/blog-seed";
+import { site } from "@/content/site";
 import {
+  createPost,
   deletePost,
   listAllPosts,
   setPostPublished,
@@ -22,6 +25,8 @@ export default function AdminBlogListPage() {
   const [loading, setLoading] = useState(true);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [confirmId, setConfirmId] = useState<string | null>(null);
+  const [seeding, setSeeding] = useState(false);
+  const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -108,6 +113,50 @@ export default function AdminBlogListPage() {
     }
   }
 
+  async function handleSeedArticles() {
+    if (seeding || busyId) return;
+    setSeeding(true);
+    setError("");
+    setNotice("");
+
+    try {
+      const user = await waitForAuthUser();
+      if (!user) {
+        router.replace("/admin/login?expired=1");
+        return;
+      }
+
+      const existingSlugs = new Set(posts.map((item) => item.slug));
+      let created = 0;
+      let skipped = 0;
+
+      for (const item of BLOG_SEED_POSTS) {
+        if (existingSlugs.has(item.slug)) {
+          skipped += 1;
+          continue;
+        }
+        await createPost(item, user.email || site.email);
+        created += 1;
+      }
+
+      const refreshed = await listAllPosts();
+      setPosts(refreshed);
+      setNotice(
+        created > 0
+          ? `Seeded ${created} new draft article${created === 1 ? "" : "s"}${
+              skipped > 0 ? ` (skipped ${skipped} existing)` : ""
+            }.`
+          : `All ${skipped} articles already exist in Firestore.`,
+      );
+    } catch (err: unknown) {
+      setError(
+        err instanceof Error ? err.message : "Could not seed blog articles.",
+      );
+    } finally {
+      setSeeding(false);
+    }
+  }
+
   const filtered = posts.filter((post) => {
     if (filter === "published" && !post.published) return false;
     if (filter === "drafts" && post.published) return false;
@@ -128,10 +177,27 @@ export default function AdminBlogListPage() {
           <h1 className="admin-page-title">Blog posts.</h1>
         </div>
 
-        <Link className="btn btn--solid" href="/admin/blog/new">
-          New post <span aria-hidden="true">→</span>
-        </Link>
+        <div className="admin-page-head__actions">
+          <button
+            type="button"
+            className="btn btn--outline"
+            disabled={loading || seeding}
+            onClick={() => void handleSeedArticles()}
+          >
+            {seeding ? "Seeding..." : "Seed 12 drafts"}
+          </button>
+
+          <Link className="btn btn--solid" href="/admin/blog/new">
+            New post <span aria-hidden="true">→</span>
+          </Link>
+        </div>
       </div>
+
+      {notice ? (
+        <div className="admin-banner is-success mono mono--sm" role="status">
+          {notice}
+        </div>
+      ) : null}
 
       {error ? (
         <div className="admin-banner is-error mono mono--sm" role="alert">

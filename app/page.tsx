@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { BannerSlideshow } from "@/components/banner-slideshow";
 import { BrandProof } from "@/components/brand-proof";
 import { EnquiryForm } from "@/components/enquiry-form";
 import {
@@ -178,26 +179,19 @@ export default async function Home() {
               </a>
             </div>
 
-            <a className="promo-banner__frame" href={approach.banner.href}>
-              <picture>
-                <source
-                  media="(max-width: 767px)"
-                  srcSet={approach.banner.mobileSrc}
-                />
-                <img
-                  className="promo-banner__img"
-                  src={approach.banner.desktopSrc}
-                  alt={approach.banner.alt}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </picture>
-            </a>
+            <BannerSlideshow banners={approach.banners} />
           </div>
         </section>
 
         {/* 04 — Services */}
         <ServicesSection />
+
+        {/* Store banner 3 */}
+        <section className="promo-banner" aria-label="Featured architecture banner">
+          <div className="shell">
+            <BannerSlideshow banners={[stack.banner]} />
+          </div>
+        </section>
 
         {/* 05 — Engineering & Stack */}
         <section className="section theme-dark stack" id="stack">

@@ -9,7 +9,7 @@ import { site } from "@/content/site";
 
 export const dynamic = "force-dynamic";
 
-const blogDescription = `Articles and technical notes on e-commerce, Shopify, fashion brand websites, business operations software, mobile apps, and SEO by ${site.name} — freelance developer serving Bangalore, Chennai, Coimbatore & Tamil Nadu.`;
+const blogDescription = `Practical guides on Shopify & e-commerce stores, fashion brand sites, business websites, operations software, mobile apps, and technical SEO by ${site.name} — freelance developer in Tiruppur, working remotely across India.`;
 
 export const metadata: Metadata = {
   title: "Blog — Web, E-Commerce & Engineering Notes",

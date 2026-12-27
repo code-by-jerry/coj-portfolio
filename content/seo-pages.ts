@@ -27,6 +27,7 @@ export type SeoLandingData = {
   lead: string;
   enquiryService: string;
   serviceType: string;
+  blogCategories: string[];
   placeholders: SeoPlaceholder[];
   deliverables: { number: string; title: string; body: string }[];
   relatedWorkTitles: string[];
@@ -39,22 +40,23 @@ export const seoPages: Record<SeoLandingData["slug"], SeoLandingData> = {
     slug: "ecommerce-fashion-websites",
     navLabel: "E-Commerce & Shopify",
     metaTitle: "E-Commerce, Shopify & Fashion Brand Websites",
-    metaDescription: `Freelance Shopify and custom e-commerce developer serving Bangalore, Chennai, Coimbatore, Tiruppur & Tamil Nadu. Fast D2C storefronts built for fashion and retail brands by ${site.name}.`,
+    metaDescription: `Freelance Shopify and custom e-commerce developer based in Tiruppur, working remotely with fashion and retail brands across India. Fast D2C storefronts built by ${site.name}.`,
     keywords: [
-      "shopify developer bangalore",
-      "ecommerce website developer chennai",
+      "shopify developer india",
+      "ecommerce website developer india",
       "fashion brand website developer india",
       "d2c storefront developer tiruppur",
-      "shopify speed optimization coimbatore",
-      "custom ecommerce developer tamil nadu",
+      "shopify speed optimization india",
+      "custom ecommerce developer remote india",
     ],
     sectionNumber: "01",
     sectionTitle: "E-Commerce & Fashion",
     sectionMeta: "SHOPIFY · D2C · STOREFRONTS",
     headline: "FAST STOREFRONTS BUILT TO CONVERT.",
-    lead: "I design and engineer Shopify themes, headless Next.js storefronts, and custom D2C stores for fashion, knitwear, accessories, and retail brands across Bangalore, Chennai, Coimbatore, and Tiruppur.",
+    lead: "I design and engineer Shopify themes, headless Next.js storefronts, and custom D2C stores for fashion, knitwear, accessories, and retail brands across India from Tiruppur.",
     enquiryService: "Shopify or e-commerce store",
     serviceType: "E-commerce & Shopify Development",
+    blogCategories: ["E-Commerce", "Fashion Brands"],
     placeholders: [
       {
         label: "IMAGE PLACEHOLDER — 01",
@@ -114,14 +116,14 @@ export const seoPages: Record<SeoLandingData["slug"], SeoLandingData> = {
     slug: "business-operations-mobile-apps",
     navLabel: "Ops & Android Apps",
     metaTitle: "Business Operations Software & Android Mobile Apps",
-    metaDescription: `Freelance developer for custom business operations software, billing systems, and Android / React Native mobile apps in Bangalore, Chennai, Coimbatore & Tamil Nadu — ${site.name}.`,
+    metaDescription: `Freelance developer for custom business operations software, billing systems, and Android / React Native mobile apps working remotely across India — ${site.name}.`,
     keywords: [
-      "android app developer bangalore",
+      "android app developer india",
       "business operations software developer",
-      "react native developer chennai",
-      "custom billing software developer tamil nadu",
+      "react native developer india",
+      "custom billing software developer india",
       "inventory and dispatch app developer india",
-      "mobile app developer for business coimbatore",
+      "mobile app developer for business remote india",
     ],
     sectionNumber: "01",
     sectionTitle: "Operations & Mobile Apps",
@@ -130,6 +132,7 @@ export const seoPages: Record<SeoLandingData["slug"], SeoLandingData> = {
     lead: "Available for custom Android apps (React Native) and internal business software — billing, inventory, field-team workflows, order dispatch, and customer portals built around how your business actually operates.",
     enquiryService: "Mobile app",
     serviceType: "Business Operations Software & Mobile Apps",
+    blogCategories: ["Business Operations", "Mobile Apps", "Engineering"],
     placeholders: [
       {
         label: "IMAGE PLACEHOLDER — ANDROID APP PROOF",
@@ -192,22 +195,23 @@ export const seoPages: Record<SeoLandingData["slug"], SeoLandingData> = {
     slug: "business-websites-branding",
     navLabel: "Business & Branding",
     metaTitle: "Business Websites & Brand-Led Digital Presence",
-    metaDescription: `Freelance business website and branding-led web developer for companies in Bangalore, Chennai, Coimbatore, Tiruppur & Tamil Nadu by ${site.name}.`,
+    metaDescription: `Freelance business website and branding-led web developer working remotely with exporters, builders, clinics, and B2B firms across India by ${site.name}.`,
     keywords: [
-      "business website developer bangalore",
-      "branding website developer chennai",
-      "company website design coimbatore",
-      "b2b website developer tamil nadu",
-      "freelance web designer developer india",
+      "business website developer india",
+      "branding website developer india",
+      "exporter catalogue website developer",
+      "b2b website developer india",
+      "freelance web designer developer tiruppur",
       "editorial business website developer",
     ],
     sectionNumber: "01",
     sectionTitle: "Business Sites & Branding",
     sectionMeta: "IDENTITY · ARCHITECTURE · LEAD GEN",
     headline: "CREDIBLE BRANDS THAT WIN ENQUIRIES.",
-    lead: "Available for brand-led business websites — clear positioning, Swiss editorial typography, interactive estimators, and high-trust lead flows built for service businesses, manufacturers, and B2B firms.",
+    lead: "Available for brand-led business websites — clear positioning, Swiss editorial typography, interactive estimators, and high-trust lead flows built for exporters, construction firms, clinics, and service businesses.",
     enquiryService: "Brand or business website",
     serviceType: "Business Websites & Branding",
+    blogCategories: ["Business Websites", "Technical SEO"],
     placeholders: [
       {
         label: "IMAGE PLACEHOLDER — BRANDING IDENTITY",

@@ -523,6 +523,14 @@ export const stack = {
     alt: "Matte black mechanical keyboard, leather notebook and ceramic cup on a desk",
     caption: "STUDIO DESK, TOOLS AT WORK",
   },
+  banner: {
+    desktopSrc:
+      "https://ik.imagekit.io/codebyjerryofficial/store%20banner%20desktop%203.webp",
+    mobileSrc:
+      "https://ik.imagekit.io/codebyjerryofficial/store%20banner%20mobile%203.webp",
+    alt: "Code By Jerry full-stack commerce and web architecture banner",
+    href: "#contact",
+  },
 };
 
 export const approach = {
@@ -577,14 +585,24 @@ export const approach = {
   ],
   closingLine: "Tell me what's slowing your business down.",
   ctaLabel: "Message me on WhatsApp",
-  banner: {
-    desktopSrc:
-      "https://ik.imagekit.io/codebyjerryofficial/store%20banner%20desktop.webp",
-    mobileSrc:
-      "https://ik.imagekit.io/codebyjerryofficial/store%20banner%20mobile.webp",
-    alt: "Code By Jerry online store and business solutions banner",
-    href: "#contact",
-  },
+  banners: [
+    {
+      desktopSrc:
+        "https://ik.imagekit.io/codebyjerryofficial/store%20banner%20desktop.webp",
+      mobileSrc:
+        "https://ik.imagekit.io/codebyjerryofficial/store%20banner%20mobile.webp",
+      alt: "Code By Jerry online store and business solutions banner",
+      href: "#contact",
+    },
+    {
+      desktopSrc:
+        "https://ik.imagekit.io/codebyjerryofficial/store%20banner%20desktop%202.webp",
+      mobileSrc:
+        "https://ik.imagekit.io/codebyjerryofficial/store%20banner%20mobile%202.webp",
+      alt: "Code By Jerry custom web and store development banner",
+      href: "#contact",
+    },
+  ],
 };
 
 export const notes = {
