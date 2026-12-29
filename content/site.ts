@@ -303,18 +303,6 @@ export const works = {
         },
       },
       {
-        number: "10",
-        title: "SRISHANMUGASILKS",
-        category: "Saree Brand",
-        year: "2025",
-        href: "https://srishanmugasilks.com/",
-        stack: ["shopify"],
-        image: {
-          src: "/images/works/srishanmugasilks.webp",
-          alt: "Sri Shanmuga Silks Diwali sale storefront",
-        },
-      },
-      {
         number: "11",
         title: "LOTUS INTERNATIONAL",
         category: "Apparel Website",
@@ -480,6 +468,18 @@ export const works = {
         image: {
           src: "https://ik.imagekit.io/codebyjerry/assets/thedarte.png",
           alt: "The Darte Shopify storefront homepage",
+        },
+      },
+      {
+        number: "25",
+        title: "SRISHANMUGASILKS",
+        category: "Saree Brand",
+        year: "2025",
+        href: "https://srishanmugasilks-w3eituat.myshopify.com/",
+        stack: ["shopify"],
+        image: {
+          src: "/images/works/srishanmugasilks.webp",
+          alt: "Sri Shanmuga Silks Diwali sale storefront",
         },
       },
     ] satisfies ArchiveWork[],

@@ -2,9 +2,13 @@ import Image from "next/image";
 import type { Project } from "@/content/site";
 
 export function ProjectCard({ project }: { project: Project }) {
+  const typeValue = project.facts.find((fact) => fact.label === "Type")?.value;
+  const yearValue = project.facts.find((fact) => fact.label === "Year")?.value;
+  const metaParts = [typeValue, yearValue].filter(Boolean);
+
   return (
     <article className="project">
-      <figure className="project__media">
+      <div className="project__media">
         <a
           className="project__plate-link"
           href={project.href}
@@ -21,10 +25,7 @@ export function ProjectCard({ project }: { project: Project }) {
             />
           </div>
         </a>
-        <figcaption className="mono mono--sm muted plate__caption">
-          {project.image.caption}
-        </figcaption>
-      </figure>
+      </div>
 
       <div className="project__info">
         <div className="mono mono--sm project__meta">
@@ -35,18 +36,12 @@ export function ProjectCard({ project }: { project: Project }) {
         <h3 className="project__title">{project.title}</h3>
         <p className="project__summary">{project.summary}</p>
 
-        <dl className="project__facts">
-          {project.facts.map((fact) => (
-            <div className="fact" key={fact.label}>
-              <dt className="mono mono--sm">{fact.label}</dt>
-              <dd>{fact.value}</dd>
-            </div>
-          ))}
-        </dl>
-
-        <div className="project__actions">
+        <div className="project__footer">
+          <span className="mono mono--sm muted">
+            {metaParts.join(" · ")}
+          </span>
           <a
-            className="btn btn--outline"
+            className="text-link project__link"
             href={project.href}
             target="_blank"
             rel="noreferrer"

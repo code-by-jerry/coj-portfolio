@@ -38,7 +38,7 @@ const featuredAsArchive: ArchiveWork[] = works.projects.map((project) => ({
   },
 }));
 
-const BOTTOM_WORKS = new Set(["SRISHANMUGASILKS", "ONLYBAMBUU"]);
+const BOTTOM_WORKS = new Set(["ONLYBAMBUU", "AREA24ONE"]);
 
 function getWorkSortRank(item: ArchiveWork): number {
   if (BOTTOM_WORKS.has(item.title)) return 4;
