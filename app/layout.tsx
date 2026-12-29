@@ -26,9 +26,9 @@ const mono = IBM_Plex_Mono({
 
 const siteUrl = site.domain ? `https://${site.domain}` : "https://codebyjerry.online";
 const defaultTitle =
-  "Code By Jerry: Freelance Full-Stack & Shopify Developer | Remote, India";
+  "Freelance Shopify Developer in Tiruppur | Code By Jerry";
 const description =
-  "Freelance full-stack and Shopify developer working remotely with businesses across India: e-commerce stores, fashion brand websites, business software and mobile apps.";
+  "Freelance full-stack and Shopify developer in Tiruppur. Online stores, business systems and mobile apps for businesses in Coimbatore and across India.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -68,6 +68,13 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      name: "Code By Jerry",
+      alternateName: ["Jerry Code", "Jerry Developer"],
+      url: siteUrl,
+    },
+    {
       "@type": "Person",
       "@id": `${siteUrl}/#person`,
       name: site.name,
@@ -75,6 +82,7 @@ const jsonLd = {
       description,
       url: siteUrl,
       email: site.email,
+      telephone: site.phone,
       knowsAbout: site.specialties,
       homeLocation: {
         "@type": "Place",
@@ -88,16 +96,27 @@ const jsonLd = {
       sameAs: [site.linkedin, site.github],
     },
     {
-      "@type": "Service",
+      "@type": "ProfessionalService",
       "@id": `${siteUrl}/#service`,
-      name: `${site.name} — ${site.role}`,
+      name: "Code By Jerry",
       serviceType: site.specialties,
       description,
       url: siteUrl,
-      areaServed: {
-        "@type": "Country",
-        name: "India",
+      email: site.email,
+      telephone: site.phone,
+      sameAs: [site.linkedin, site.github],
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Tiruppur",
+        addressRegion: "Tamil Nadu",
+        addressCountry: "IN",
       },
+      areaServed: [
+        { "@type": "City", name: "Tiruppur" },
+        { "@type": "City", name: "Coimbatore" },
+        { "@type": "State", name: "Tamil Nadu" },
+        { "@type": "Country", name: "India" },
+      ],
       provider: {
         "@id": `${siteUrl}/#person`,
       },

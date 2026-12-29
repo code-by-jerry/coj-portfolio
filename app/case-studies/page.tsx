@@ -6,7 +6,7 @@ import { SiteHeader } from "@/components/site-header";
 import { caseStudies } from "@/content/case-studies";
 import { site } from "@/content/site";
 
-const caseStudiesDesc = `Project case studies covering e-commerce storefronts, custom estimator sites, and business operations systems by ${site.name}.`;
+const caseStudiesDesc = `Selected e-commerce, brand and business system projects by ${site.name}, with links to the live sites.`;
 
 export const metadata: Metadata = {
   title: "Case Studies — Architecture, Speed & Outcomes",
@@ -44,8 +44,7 @@ export default function CaseStudiesIndexPage() {
 
             <h1 className="headline">HOW PROJECTS ARE BUILT.</h1>
             <p className="work-page__lead">
-              Selected e-commerce, brand, and business operations builds — detailed
-              breakdowns and metrics are being compiled.
+              Selected e-commerce, brand, and business operations builds.
             </p>
 
             <ol className="blog-list">

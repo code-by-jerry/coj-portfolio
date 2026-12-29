@@ -320,6 +320,10 @@ export default async function Home() {
             <div className="contact__foot">
               <div className="contact__col">
                 <p className="contact__copy">{contact.copy}</p>
+                <p className="mono mono--sm muted">
+                  Based in Tiruppur. Working with businesses in Coimbatore, across
+                  Tamil Nadu, and remotely across India.
+                </p>
 
                 <div className="contact__actions">
                   {contact.actions.map((action) => (
@@ -344,6 +348,46 @@ export default async function Home() {
               <div className="contact__form">
                 <EnquiryForm />
               </div>
+            </div>
+
+            <div className="seo-faq-section" aria-labelledby="home-faq-title">
+              <p className="mono mono--sm muted" id="home-faq-title">
+                Common questions
+              </p>
+              <dl className="seo-faq-list">
+                <div className="seo-faq-item">
+                  <dt className="seo-faq-item__q">Where are you based?</dt>
+                  <dd className="seo-faq-item__a">
+                    Based in Tiruppur, Tamil Nadu — working with businesses in
+                    Coimbatore, across Tamil Nadu, and remotely across India.
+                  </dd>
+                </div>
+                <div className="seo-faq-item">
+                  <dt className="seo-faq-item__q">
+                    Do you work with businesses in Chennai, Bangalore or Hyderabad?
+                  </dt>
+                  <dd className="seo-faq-item__a">
+                    Yes, remotely. Discovery, builds, reviews, and launch support
+                    run smoothly over video calls and async updates.
+                  </dd>
+                </div>
+                <div className="seo-faq-item">
+                  <dt className="seo-faq-item__q">What do you build?</dt>
+                  <dd className="seo-faq-item__a">
+                    Shopify and custom e-commerce stores, business and brand
+                    websites, custom operations software, and Android /
+                    cross-platform mobile apps.
+                  </dd>
+                </div>
+                <div className="seo-faq-item">
+                  <dt className="seo-faq-item__q">How do we start a project?</dt>
+                  <dd className="seo-faq-item__a">
+                    Send your brief in the form above or message me on WhatsApp.
+                    You will get a reply within two working days with scope,
+                    pricing, and timeline.
+                  </dd>
+                </div>
+              </dl>
             </div>
           </div>
         </section>

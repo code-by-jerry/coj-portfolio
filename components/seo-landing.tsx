@@ -272,6 +272,9 @@ export async function SeoLandingPage({ data }: { data: SeoLandingData }) {
                 <Link className="btn btn--outline" href="/work">
                   All 24 works <span aria-hidden="true">→</span>
                 </Link>
+                <Link className="btn btn--outline" href="/case-studies">
+                  Case studies <span aria-hidden="true">→</span>
+                </Link>
                 <Link
                   className="btn btn--solid"
                   href={`/?service=${encodeURIComponent(data.enquiryService)}#contact`}
